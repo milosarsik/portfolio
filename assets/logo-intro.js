@@ -8,7 +8,7 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const navigation = window.performance.getEntriesByType?.('navigation')[0];
   const visualViewport = window.visualViewport;
-  const key = 'milos-arsik.logo-intro.v4';
+  const key = 'milos-arsik.logo-intro.v5';
 
   if (!intro?.showModal || !source || !skip || reducedMotion.matches
       || window.location.hash || window.scrollY > 2 || navigation?.type === 'back_forward') return;
