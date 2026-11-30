@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 17 258 166" width="258" height="166" role="img" aria-labelledby="cascade-motion-title">
+  <title id="cascade-motion-title">Cascade Open Join MA monogram, Crossbar Fade reveal</title>
+  <style>
+    .cascade-motion { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .cascade-motion { display: inline; animation: cascade-hide 1.55s step-end both; }
+      .cascade-still { animation: cascade-show 1.55s step-end both; }
+      .cascade-blue-stop { animation: cascade-color 0.39s linear 0.84s both; }
+      .cascade-trace { animation: cascade-trace 0.71s cubic-bezier(.44,.03,.26,1) 0.04s both; }
+      .cascade-bar {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: cascade-bar 0.54s cubic-bezier(.28,.06,.23,1) 0.42s both;
+      }
+      .cascade-apex {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: cascade-apex 0.45s cubic-bezier(.3,.03,.24,1) 0.77s both;
+      }
+      .cascade-pulse { animation: cascade-pulse 0.68s linear 0.48s both; }
+    }
+    @keyframes cascade-hide { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes cascade-show { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes cascade-color { from { stop-color: #111112; } to { stop-color: #062BCB; } }
+    @keyframes cascade-trace { from { stroke-dashoffset: 348.815400; } to { stroke-dashoffset: 0; } }
+    @keyframes cascade-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes cascade-apex { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes cascade-pulse {
+      0% { opacity: 0; transform: translateX(63px); }
+      19% { opacity: 1; }
+      70% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(267px); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="cascade-crossbar-gradient" gradientUnits="userSpaceOnUse" x1="180" y1="74" x2="206" y2="88"><stop offset="0" stop-color="#111112"/><stop offset="0.17" stop-color="#111112"/><stop offset="0.93" stop-color="#062BCB" class="cascade-blue-stop"/><stop offset="1" stop-color="#062BCB" class="cascade-blue-stop"/></linearGradient>
+    <mask id="cascade-trace-mask" maskUnits="userSpaceOnUse" x="34" y="17" width="258" height="166">
+      <path class="cascade-trace" d="M53,136 53,34 109,110 165,34 166,92" fill="none" stroke="white" stroke-width="46"
+            stroke-linejoin="round" stroke-dasharray="348.815400"/>
+    </mask>
+    <clipPath id="cascade-bar-shape"><path d="M109,109 241,109 252,130 109,130Z"/></clipPath>
+    <clipPath id="cascade-bar-clip"><rect class="cascade-bar" x="109" y="109" width="144" height="21"/></clipPath>
+    <clipPath id="cascade-a-clip"><rect class="cascade-apex" x="140" y="64" width="145" height="111"/></clipPath>
+    <linearGradient id="cascade-signal">
+      <stop stop-color="#062BCB" stop-opacity="0"/>
+      <stop offset=".74" stop-color="#062BCB"/>
+      <stop offset="1" stop-color="#062BCB" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g class="cascade-still" fill="url(#cascade-crossbar-gradient)"><path d="M155,85 177,85 177,25 153,25 109,89 65,25 42,25 42,130 64,130 64,61 109,130 165.919,130 142,175 166,175 189.5,130 236,130 259,175 284,175 225,64 201,64 177.081,109 122.606,109 155,59Z M213,85 225.267,109 200.467,109Z" fill-rule="evenodd"/></g>
+  <g class="cascade-motion" fill="url(#cascade-crossbar-gradient)">
+    <path d="M155,59 155,85 177,85 177,25 153,25 109,89 65,25 42,25 42,130 64,130 64,61 109,130Z" mask="url(#cascade-trace-mask)"/>
+    <path d="M142,175 201,64 225,64 284,175 259,175 213,85 166,175Z" clip-path="url(#cascade-a-clip)"/>
+    <g clip-path="url(#cascade-bar-shape)">
+      <g clip-path="url(#cascade-bar-clip)">
+        <rect x="109" y="109" width="144" height="21"/>
+        <rect class="cascade-pulse" x="0" y="109" width="76" height="21" fill="url(#cascade-signal)" opacity="0"/>
+      </g>
+    </g>
+  </g>
+</svg>

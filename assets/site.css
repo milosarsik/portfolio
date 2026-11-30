@@ -155,10 +155,10 @@ button { font: inherit; cursor: pointer; }
 
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(16rem, .8fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 1fr);
+  align-items: center;
   gap: clamp(1.4rem, 4vw, 4rem);
-  padding-block: clamp(3.8rem, 8.2vw, 7.25rem) clamp(3.65rem, 7vw, 6.2rem);
+  padding-block: clamp(2.85rem, 6vw, 5.5rem) clamp(3rem, 5.3vw, 5rem);
 }
 
 .hero h1 {
@@ -176,8 +176,8 @@ button { font: inherit; cursor: pointer; }
 }
 
 .hero-intro {
-  max-width: 26rem;
-  padding-block-end: .12rem;
+  max-width: 29rem;
+  margin-block-start: 1.15rem;
 }
 
 .hero-intro p, .about-inner p {
@@ -217,6 +217,101 @@ button { font: inherit; cursor: pointer; }
 }
 .hero-destinations a:is(:hover, :focus-visible)::before { background: #dbe7ff; }
 .hero-destinations a:is(:hover, :focus-visible) { text-decoration: underline; }
+
+.particle-demo {
+  width: 100%;
+  max-width: 38rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.particle-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  aspect-ratio: 1.56;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #c2d1ee;
+  border-radius: .48rem;
+  background:
+    radial-gradient(ellipse at 53% 43%, #b9ceff 0%, #dee9ff 67%, transparent 100%),
+    linear-gradient(130deg, #f3f7ff, #dae6ff 78%, #edf4ff);
+}
+
+.particle-stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(125deg, transparent 0 5rem, #052bcb0b 5rem calc(5rem + 1px));
+  content: '';
+}
+
+.particle-stage[data-particle-backend] {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.particle-stage[data-particle-pressing] { cursor: grabbing; }
+
+.particle-poster {
+  display: block;
+  width: min(65%, 17rem);
+  height: auto;
+}
+
+.particle-stage[data-particle-backend] .particle-poster,
+.particle-stage:not([data-particle-backend='canvas']) [data-particle-layer='canvas'],
+.particle-stage:not([data-particle-backend='three']) [data-particle-layer='three'] {
+  visibility: hidden;
+}
+
+.particle-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particle-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem .65rem;
+  margin-block-start: .55rem;
+  color: var(--muted);
+  font-size: .845rem;
+}
+
+.particle-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .5rem;
+  padding: .38rem .76rem;
+  border: 1px solid #b7c7e6;
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--accent-ink);
+  font-size: .875rem;
+  font-weight: 800;
+}
+
+.particle-toggle:is(:hover, [aria-pressed='true']) {
+  border-color: #607fd1;
+  background: var(--accent-surface);
+}
+
+.particle-toggle-icon {
+  width: .9rem;
+  height: .9rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, transparent 46%, currentColor 49% 54%, transparent 58%) center / 58% 100% no-repeat;
+}
+
 .actions { display: flex; flex-wrap: wrap; gap: .62rem; }
 
 .button {
@@ -519,7 +614,7 @@ body:has(.site-directory[open]) { overflow: hidden; }
   .career-date { position: sticky; top: clamp(5.65rem, 25vh, 13rem); align-self: start; }
 }
 @media (max-width: 53rem) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.9rem; }
   .site-header[data-directory-ready] :is(.site-nav, .nav-code) { display: none; }
 }
 @media (max-width: 42rem) {
@@ -556,4 +651,7 @@ body:has(.site-directory[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
   .career-timeline::after { display: none; }
+  .particle-controls { display: none; }
+  .particle-stage[data-particle-backend] .particle-poster { visibility: visible; }
+  .particle-stage [data-particle-layer] { visibility: hidden; }
 }

@@ -7,10 +7,17 @@
   <meta name="description" content="Milos Arsik’s work experience, technical skills, education, and certifications in software engineering and DevOps.">
   <title>Milos Arsik | Software and DevOps Engineer</title>
   <link rel="icon" href="./assets/favicon.svg?v=cascade" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/site.css?v=cascade">
+  <link rel="stylesheet" href="./assets/site.css?v=particles">
+  <link rel="stylesheet" href="./assets/logo-intro.css">
+  <script defer src="./assets/logo-intro.js"></script>
   <script defer src="./assets/profile.js?v=browse"></script>
+  <script type="module" src="./assets/hero-particles.js"></script>
 </head>
 <body class="portfolio" id="top">
+  <dialog class="logo-intro" data-logo-intro aria-label="Portfolio introduction">
+    <img data-logo-intro-image data-reveal-src="./assets/portfolio-logo-reveal.svg" src="./assets/portfolio-logo.svg" width="258" height="166" alt="">
+    <button type="button" data-logo-intro-skip autofocus>Skip intro</button>
+  </dialog>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -33,18 +40,31 @@
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
-        <div>
+        <div class="hero-copy">
           <h1 id="hero-title">Milos Arsik</h1>
           <p class="hero-role">Software &amp; DevOps Engineer</p>
+          <div class="hero-intro">
+            <p>I build reliable software systems, from CI/CD and software supply-chain security to production AI integrations.</p>
+            <nav class="hero-destinations" aria-label="Explore the portfolio">
+              <a href="#work">Experience</a>
+              <a href="#skills">Skills</a>
+              <a href="#education">Education</a>
+            </nav>
+          </div>
         </div>
-        <div class="hero-intro">
-          <p>I build reliable software systems, from CI/CD and software supply-chain security to production AI integrations.</p>
-          <nav class="hero-destinations" aria-label="Explore the portfolio">
-            <a href="#work">Experience</a>
-            <a href="#skills">Skills</a>
-            <a href="#education">Education</a>
-          </nav>
-        </div>
+        <figure class="particle-demo" data-particle-demo>
+          <div class="particle-stage" data-particle-stage>
+            <img class="particle-poster" src="./assets/portfolio-logo.svg" width="258" height="166" alt="">
+            <canvas data-particle-layer="canvas" aria-hidden="true"></canvas>
+            <canvas data-particle-layer="three" aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="particle-controls" data-particle-controls hidden>
+            <button class="particle-toggle" type="button" aria-pressed="false">
+              <span class="particle-toggle-icon" aria-hidden="true"></span>Globe view
+            </button>
+            <span aria-hidden="true">Hold the artwork to morph</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
     <div class="profile-content">
