@@ -7,13 +7,17 @@
   <meta name="description" content="Milos Arsik’s work experience, technical skills, education, and certifications in software engineering and DevOps.">
   <title>Milos Arsik | Software and DevOps Engineer</title>
   <link rel="icon" href="./assets/favicon.svg?v=cascade" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/site.css?v=particles">
-  <link rel="stylesheet" href="./assets/logo-intro.css">
-  <script defer src="./assets/logo-intro.js"></script>
+  <link rel="stylesheet" href="./assets/site.css?v=particle-field">
+  <link rel="stylesheet" href="./assets/ambient-particles.css">
+  <link rel="stylesheet" href="./assets/logo-intro.css?v=particle-field">
+  <script defer src="./assets/logo-intro.js?v=particle-field"></script>
   <script defer src="./assets/profile.js?v=browse"></script>
   <script type="module" src="./assets/hero-particles.js"></script>
+  <script type="module" src="./assets/ambient-particles.js"></script>
+  <script type="module" src="./assets/career-particles.js"></script>
 </head>
 <body class="portfolio" id="top">
+  <canvas class="ambient-particles" data-ambient-particles aria-hidden="true"></canvas>
   <dialog class="logo-intro" data-logo-intro aria-label="Portfolio introduction">
     <img data-logo-intro-image data-reveal-src="./assets/portfolio-logo-reveal.svg" src="./assets/portfolio-logo.svg" width="258" height="166" alt="">
     <button type="button" data-logo-intro-skip autofocus>Skip intro</button>
@@ -87,6 +91,10 @@
               <p class="career-date">Jan 2022 to Oct 2026</p>
               <div class="career-role">
                 <header><h3>Nokia</h3><p>DevOps Engineer</p></header>
+                <figure class="career-emblem" data-career-emblem aria-hidden="true">
+                  <img src="./assets/employers/nokia.png" alt="" loading="lazy" decoding="async">
+                  <canvas></canvas>
+                </figure>
                 <ul>
                   <li>Owned production reliability across 700+ Jenkins and GitLab pipelines spanning 10+ product groups. Handled escalations for 400+ incidents and automated recurring fixes, reducing mean time to recovery by 45% and repeat failures by 35%.</li>
                   <li>Built and deployed a software bill of materials and vulnerability-tracing platform with Dependency-Track, Artifactory, Python, PostgreSQL, and Grafana. It covered 20,000+ component records across 40 product groups and reduced vulnerability tracing and inventory reconciliation from days to about an hour.</li>
@@ -112,6 +120,10 @@
               <p class="career-date">Jan 2023 to Aug 2025</p>
               <div class="career-role">
                 <header><h3>Envyro</h3><p>Co-founder, Engineering</p></header>
+                <figure class="career-emblem" data-career-emblem aria-hidden="true">
+                  <img src="./assets/employers/envyro.png" alt="" loading="lazy" decoding="async">
+                  <canvas></canvas>
+                </figure>
                 <ul>
                   <li>Led delivery of 50+ AI agent, voice, automation, and systems integration projects for 30+ clients, from architecture and technical strategy through production support.</li>
                   <li>Delivered 20+ TypeScript and Node.js integrations and enterprise AI agent implementations using Botpress. Built authentication, API communication, retry handling, telemetry, schema validation, and automated tests, reducing client-specific coding and implementation effort by 90%.</li>
@@ -123,6 +135,10 @@
               <p class="career-date">May 2021 to Jan 2022</p>
               <div class="career-role">
                 <header><h3>General Dynamics Mission Systems</h3><p>DevOps Engineer</p></header>
+                <figure class="career-emblem" data-career-emblem aria-hidden="true">
+                  <img src="./assets/employers/general-dynamics-mission-systems.png" alt="" loading="lazy" decoding="async">
+                  <canvas></canvas>
+                </figure>
                 <ul>
                   <li>Built containerized build and test infrastructure for 100+ products using GitLab CI/CD, Ansible, Python, Bash, and PowerShell. Reduced build failures by 35% and deployment time by 40%.</li>
                   <li>Built a fault-tolerant IBM Rational Team Concert integration that synchronized 70,000+ work items across production instances. Added checkpoints, retries, validation, and recovery, saving about 200 hours of manual work per program increment.</li>
@@ -133,6 +149,10 @@
               <p class="career-date">Sep 2020 to May 2021</p>
               <div class="career-role">
                 <header><h3>Royal Bank of Canada</h3><p>Software Engineer</p></header>
+                <figure class="career-emblem" data-career-emblem aria-hidden="true">
+                  <img src="./assets/employers/rbc.png" alt="" loading="lazy" decoding="async">
+                  <canvas></canvas>
+                </figure>
                 <ul>
                   <li>Built a geospatial forecasting platform with Python and Apache Spark. Trained models to generate five-year revenue forecasts by location.</li>
                   <li>Deployed the platform on AWS with EC2, S3, Elastic Load Balancing, and CloudFront. Served predictions through REST APIs to an interactive heat map of Canada.</li>
@@ -143,6 +163,10 @@
               <p class="career-date">May 2020 to Sep 2020</p>
               <div class="career-role">
                 <header><h3>General Dynamics Mission Systems</h3><p>Software Engineer Intern</p></header>
+                <figure class="career-emblem" data-career-emblem aria-hidden="true">
+                  <img src="./assets/employers/general-dynamics-mission-systems.png" alt="" loading="lazy" decoding="async">
+                  <canvas></canvas>
+                </figure>
                 <ul>
                   <li>Built a real-time Python dashboard for Jira and Jenkins that saved more than two hours of daily review.</li>
                   <li>Automated Robot Framework reporting, cutting test triage time by 50%, and expanded unit-test coverage on an imaging system by 30%.</li>
@@ -153,6 +177,10 @@
               <p class="career-date">May 2019 to Sep 2019</p>
               <div class="career-role">
                 <header><h3>London Hydro</h3><p>Software Engineer Intern</p></header>
+                <figure class="career-emblem" data-career-emblem aria-hidden="true">
+                  <img src="./assets/employers/london-hydro.png" alt="" loading="lazy" decoding="async">
+                  <canvas></canvas>
+                </figure>
                 <ul>
                   <li>Owned Jenkins CI/CD for APIs and websites hosted on Google Cloud, reducing release time by 75%.</li>
                   <li>Built an authenticated Twilio virtual assistant that handled 10,000+ monthly requests across multiple channels and deflected 40% of routine customer inquiries.</li>

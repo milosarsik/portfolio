@@ -423,8 +423,44 @@ button { font: inherit; cursor: pointer; }
 }
 
 .career-role { min-width: 0; padding: 1.55rem 0 1.85rem var(--entry-gap); }
+.career-role:has(.career-emblem) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(9.75rem, 20vw, 16.25rem);
+  align-content: start;
+  column-gap: clamp(1.1rem, 3vw, 2.75rem);
+}
+.career-role > :is(header, ul, details) { grid-column: 1; }
 .career-role h3 { font-size: clamp(1.54rem, 3vw, 2.65rem); overflow-wrap: anywhere; }
 .career-role header p { margin-block-start: .3rem; color: var(--accent-ink); font-weight: 750; }
+
+.career-emblem {
+  position: relative;
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  aspect-ratio: 1.8;
+  min-width: 0;
+  align-self: start;
+  place-items: center;
+  margin: 0;
+  background: radial-gradient(ellipse, #c9dcff8a, transparent 73%);
+  pointer-events: none;
+}
+.career-emblem img {
+  display: block;
+  width: 86%;
+  height: 78%;
+  object-fit: contain;
+}
+.career-emblem canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.career-emblem[data-emblem-drawn] canvas { visibility: visible; }
+.career-emblem[data-emblem-drawn] img { visibility: hidden; }
 
 .career-role ul {
   display: grid;
@@ -612,6 +648,13 @@ body:has(.site-directory[open]) { overflow: hidden; }
 
 @media (min-width: 42.01rem) {
   .career-date { position: sticky; top: clamp(5.65rem, 25vh, 13rem); align-self: start; }
+}
+@media (max-width: 64rem) {
+  .career-role:has(.career-emblem) {
+    grid-template-columns: minmax(0, 1fr) clamp(5rem, 20vw, 10.5rem);
+  }
+  .career-role > :is(ul, details) { grid-column: 1 / -1; }
+  .career-emblem { grid-row: 1; align-self: center; }
 }
 @media (max-width: 53rem) {
   .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.9rem; }

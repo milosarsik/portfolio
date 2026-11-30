@@ -15,7 +15,7 @@ export function particleScales(width, height) {
   };
 }
 
-function randomSequence(initial) {
+export function randomSequence(initial) {
   let value = initial >>> 0;
   return () => {
     value = (Math.imul(value, 1664525) + 1013904223) >>> 0;
@@ -32,10 +32,11 @@ async function loadLogo(url) {
   });
 }
 
-export async function sampleParticles(logoUrl) {
+export async function readLogoMask(logoUrl, dimensions = {}) {
   const image = await loadLogo(logoUrl);
-  const width = logoWidth * 2;
-  const height = logoHeight * 2;
+  const scale = Math.min(1, 520 / Math.max(image.naturalWidth, image.naturalHeight));
+  const width = dimensions.width ?? Math.max(1, Math.round(image.naturalWidth * scale));
+  const height = dimensions.height ?? Math.max(1, Math.round(image.naturalHeight * scale));
   const raster = typeof OffscreenCanvas === 'function'
     ? new OffscreenCanvas(width, height)
     : document.createElement('canvas');
@@ -50,10 +51,15 @@ export async function sampleParticles(logoUrl) {
   for (let index = 0; index < width * height; index++) {
     if (pixels[index * 4 + 3] >= 250) opaque.push(index);
   }
+  if (!opaque.length) throw new Error('The particle logo contains no opaque artwork.');
 
+  return { pixels, opaque, width, height };
+}
+
+export async function sampleParticles(logoUrl) {
+  const { opaque, width, height } = await readLogoMask(logoUrl, { width: logoWidth * 2, height: logoHeight * 2 });
   const random = randomSequence(0x53acbc01);
   const count = Math.min(sampleCount, opaque.length);
-  if (!count) throw new Error('The particle logo contains no opaque artwork.');
 
   const particles = [];
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
