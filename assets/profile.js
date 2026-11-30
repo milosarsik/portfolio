@@ -141,45 +141,64 @@
   }
 
   function initializeSkillSearch() {
-    const search = document.querySelector('[data-skill-search]');
-    const input = search?.matches('input') ? search : search?.querySelector('input');
+    const input = document.querySelector('[data-skill-search]');
     if (!input) return;
     const controls = input.closest('[data-skill-controls]');
-    if (controls) controls.hidden = false;
-
-    const status = document.querySelector('[data-skill-count]');
-    const groups = [...document.querySelectorAll('.skills-grid > div')].map((group) => {
-      const category = group.querySelector('dt')?.textContent.toLowerCase() ?? '';
+    const status = controls.querySelector('[data-skill-count]');
+    const expand = controls.querySelector('[data-skill-expand]');
+    const groups = [...document.querySelectorAll('.skill-category')].map((group) => {
+      const category = group.querySelector('.skill-name').textContent.toLowerCase();
       const skills = [...group.querySelectorAll('ul li')].map((item) => ({
         item,
         text: `${category} ${item.textContent.toLowerCase()}`,
       }));
-      return { group, skills };
+      const examples = [...group.querySelectorAll('[data-skill-highlight]')].map((item) => item.textContent);
+      group.querySelector('[data-skill-preview]').textContent = examples.join(' · ');
+      return { group, skills, wasOpen: false };
     });
     const total = groups.reduce((count, { skills }) => count + skills.length, 0);
+    let searching = false;
+
+    function updateExpandLabel() {
+      const allOpen = groups.every(({ group }) => group.open);
+      expand.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    }
 
     function filter() {
       const query = input.value.trim().toLowerCase();
       const terms = query.split(/\s+/).filter(Boolean);
+      const hasQuery = terms.length > 0;
       let visible = 0;
 
-      for (const { group, skills } of groups) {
+      for (const entry of groups) {
+        const { group, skills } = entry;
+        if (hasQuery && !searching) entry.wasOpen = group.open;
         let groupVisible = 0;
         for (const { item, text } of skills) {
           item.hidden = !terms.every((term) => text.includes(term));
           if (!item.hidden) groupVisible += 1;
         }
         group.hidden = groupVisible === 0;
+        if (hasQuery) group.open = groupVisible > 0;
+        else if (searching) group.open = entry.wasOpen;
         visible += groupVisible;
       }
 
-      const count = visible === 0 && query ? 'No matching skills'
-        : query ? `${visible} of ${total} skills`
-          : `${total} ${total === 1 ? 'skill' : 'skills'}`;
-      if (status && status.textContent !== count) status.textContent = count;
+      searching = hasQuery;
+      expand.hidden = searching;
+      const count = visible === 0 ? 'No matches. Try a tool name or a category.'
+        : searching ? `${visible} ${visible === 1 ? 'match' : 'matches'}` : `${total} skills`;
+      if (status.textContent !== count) status.textContent = count;
+      updateExpandLabel();
       requestUpdate();
     }
 
+    for (const { group } of groups) group.addEventListener('toggle', updateExpandLabel);
+    expand.addEventListener('click', () => {
+      const open = groups.some(({ group }) => !group.open);
+      for (const { group } of groups) group.open = open;
+      updateExpandLabel();
+    });
     input.addEventListener('input', filter);
     input.addEventListener('search', filter);
     input.addEventListener('keydown', (event) => {
@@ -189,8 +208,7 @@
         filter();
       }
     });
-    input.form?.addEventListener('submit', (event) => event.preventDefault());
-    input.form?.addEventListener('reset', () => window.requestAnimationFrame(filter));
+    controls.hidden = false;
     filter();
   }
 

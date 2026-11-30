@@ -60,16 +60,16 @@
   align-self: end;
   min-height: 44px;
   padding: .4rem .8rem;
-  border: 0;
-  border-radius: .25rem;
-  background: transparent;
+  border: 1px solid #a9b8d3;
+  border-radius: .3rem;
+  background: rgb(255 255 255 / .88);
   color: var(--accent-ink, #12378f);
-  font: 650 .9375rem/1.4 var(--body, system-ui, sans-serif);
-  text-underline-offset: .24em;
+  font: 720 .9375rem/1.4 var(--body, system-ui, sans-serif);
 }
 
-.logo-intro [data-logo-intro-skip]:hover {
-  text-decoration: underline;
+.logo-intro [data-logo-intro-skip]:is(:hover, :focus-visible) {
+  border-color: var(--accent-ink, #12378f);
+  background: #edf3ff;
 }
 
 .logo-intro[data-exiting] {

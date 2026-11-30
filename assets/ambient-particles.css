@@ -11,24 +11,24 @@
 
 .portfolio > .ambient-particles[data-ambient-ready] {
   background:
-    radial-gradient(ellipse at 0% 36%, #d6e7ff83, transparent 28%),
-    radial-gradient(ellipse at 100% 60%, #d9e7ff8a, transparent 31%),
-    radial-gradient(ellipse at 84% 100%, #e5edff78, transparent 28%);
+    radial-gradient(ellipse at 0% 34%, #bed8ffab, transparent 34%),
+    radial-gradient(ellipse at 100% 61%, #c5dcffb5, transparent 36%),
+    radial-gradient(ellipse at 87% 100%, #d7e5ffa4, transparent 31%);
 }
 
 .portfolio:has(.ambient-particles[data-ambient-ready]) .hero::before {
   background:
-    linear-gradient(125deg, transparent 65%, #eaf1ff98 65% 83%, #f2f7ff82 83%),
+    linear-gradient(125deg, transparent 65%, #eaf1ff65 65% 83%, #f2f7ff58 83%),
     repeating-linear-gradient(126deg, transparent 0 15rem, #12378f0a 15rem calc(15rem + 1px)),
-    #ffffff26;
+    #ffffff1a;
 }
 
 @media (max-width: 42rem) {
   .portfolio > .ambient-particles[data-ambient-ready] {
     background:
-      radial-gradient(ellipse at 0% 32%, #d6e7ff59, transparent 33%),
-      radial-gradient(ellipse at 100% 64%, #d9e7ff69, transparent 34%),
-      radial-gradient(ellipse at 84% 100%, #e5edff69, transparent 27%);
+      radial-gradient(ellipse at 0% 32%, #c7dcff86, transparent 36%),
+      radial-gradient(ellipse at 100% 64%, #ccdefd96, transparent 36%),
+      radial-gradient(ellipse at 84% 100%, #dbe7ff86, transparent 29%);
   }
 }
 

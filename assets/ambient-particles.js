@@ -1,15 +1,15 @@
 import { particleShades, randomSequence } from './particle-field.js';
 
 const clusters = [
-  { x: .045, y: .37, angle: -.74, spread: .32, pace: .099 },
-  { x: .955, y: .60, angle: .57, spread: .34, pace: -.072 },
-  { x: .845, y: .985, angle: -.27, spread: .27, pace: .065 },
+  { x: .045, y: .34, angle: -.74, spread: .36, pace: .112 },
+  { x: .955, y: .60, angle: .57, spread: .38, pace: -.089 },
+  { x: .875, y: .99, angle: -.27, spread: .29, pace: .078 },
 ];
 
 function makeParticles() {
   const random = randomSequence(0x4d415f72);
   const turn = 2 * Math.PI;
-  return Array.from({ length: 1080 }, (_, index) => {
+  return Array.from({ length: 1260 }, (_, index) => {
     const band = index % 13 === 0 ? -1 : index % clusters.length;
     const angle = random() * turn;
     const tube = random() * turn;
@@ -22,9 +22,9 @@ function makeParticles() {
       x: band < 0 ? random() : orbit * Math.cos(angle),
       y: band < 0 ? random() : orbit * Math.sin(angle) * .85,
       z: breadth * Math.sin(tube) + .24 * Math.sin(angle * 2),
-      shade: color < .18 ? 0 : color < .53 ? 1 : color < .85 ? 2 : 3,
-      radius: .42 + random() ** 2 * 1.29,
-      strength: .30 + random() * .55,
+      shade: color < .13 ? 0 : color < .50 ? 1 : color < .79 ? 2 : 3,
+      radius: .58 + random() ** 2 * 1.65,
+      strength: .36 + random() * .58,
     };
   });
 }
@@ -70,19 +70,20 @@ function mount(canvas) {
 
   function draw() {
     const scale = Math.min(width * 1.5, height);
-    const count = Math.min(points.length, Math.max(330, Math.round(width * height / 1270)));
+    const count = Math.min(points.length, Math.max(400, Math.round(width * height / 1110)));
     const poses = clusters.map((cluster, index) => {
-      const angle = cluster.angle + Math.sin(time * cluster.pace * 2 + index) * .19;
-      const tilt = .74 + Math.sin(time * cluster.pace + index) * .31;
+      const wave = time * cluster.pace;
+      const angle = cluster.angle + wave * .43 + Math.sin(wave * 1.7 + index) * .24;
+      const tilt = .74 + Math.sin(wave + index) * .34;
       return {
-        x: width * cluster.x,
-        y: height * cluster.y,
+        x: width * cluster.x + Math.sin(wave + index) * scale * .035,
+        y: height * cluster.y + Math.cos(wave + index) * scale * .027,
         scale: scale * cluster.spread,
         sin: Math.sin(angle),
         cos: Math.cos(angle),
         tiltSin: Math.sin(tilt),
         tiltCos: Math.cos(tilt),
-        wave: time * cluster.pace,
+        wave,
       };
     });
     context.clearRect(0, 0, width, height);
@@ -116,15 +117,15 @@ function mount(canvas) {
       if (x < 0 || x > width || y < 0 || y > height) continue;
 
       const edge = Math.min(1, Math.abs(x / width * 2 - 1));
-      const fade = .135 + edge ** 1.9 * .74;
-      const opacity = Math.max(.012, point.strength * fade * (pose ? .85 + depth * .19 : .58) * (1 + pulse * .12));
+      const fade = .026 + edge ** (width < 540 ? 3 : 2.6) * .97;
+      const opacity = Math.min(.9, point.strength * fade * (pose ? .89 + depth * .19 : .49) * (1 + pulse * .12));
       const radius = point.radius * (width < 540 ? .85 : 1) * (1 + depth * .21);
 
       if (point.shade === 3) {
-        mark(x, y, radius + .72, particleShades[2], opacity * .58);
-        mark(x, y, radius, particleShades[3], Math.min(.94, opacity * 1.39));
+        mark(x, y, radius + .88, particleShades[2], opacity * .62);
+        mark(x, y, radius, particleShades[3], Math.min(.97, opacity * 1.42));
       } else {
-        mark(x, y, radius, particleShades[point.shade], opacity * (point.shade === 2 ? 1.1 : .71));
+        mark(x, y, radius, particleShades[point.shade], opacity * (point.shade === 2 ? 1.08 : .84));
       }
     }
     context.globalAlpha = 1;
@@ -133,12 +134,16 @@ function mount(canvas) {
   function frame(now) {
     requestedFrame = 0;
     if (document.hidden || intro?.open) return;
-    if (!measured) resize();
+    const resized = !measured;
+    if (resized) resize();
     if (!width || !height) return;
 
-    if (!reduced.matches && lastFrame !== undefined) time += Math.min(.05, (now - lastFrame) / 1000);
-    lastFrame = now;
-    draw();
+    const elapsed = lastFrame === undefined ? 0 : now - lastFrame;
+    if (resized || lastFrame === undefined || elapsed >= 30) {
+      if (!reduced.matches) time += Math.min(.1, elapsed / 1000);
+      lastFrame = now;
+      draw();
+    }
 
     if (!reduced.matches && now < activeUntil) requestedFrame = window.requestAnimationFrame(frame);
     else lastFrame = undefined;
@@ -148,6 +153,13 @@ function mount(canvas) {
     if (document.hidden || intro?.open) return;
     if (!reduced.matches) activeUntil = Math.max(activeUntil, performance.now() + duration);
     if (!requestedFrame) requestedFrame = window.requestAnimationFrame(frame);
+  }
+
+  function pause() {
+    if (requestedFrame) window.cancelAnimationFrame(requestedFrame);
+    requestedFrame = 0;
+    activeUntil = 0;
+    lastFrame = undefined;
   }
 
   window.addEventListener('scroll', () => {
@@ -172,15 +184,10 @@ function mount(canvas) {
     measured = false;
     wake(2400);
   });
+  window.addEventListener('pagehide', pause);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      if (requestedFrame) window.cancelAnimationFrame(requestedFrame);
-      requestedFrame = 0;
-      activeUntil = 0;
-      lastFrame = undefined;
-    } else {
-      wake(2400);
-    }
+    if (document.hidden) pause();
+    else wake(2400);
   });
   reduced.addEventListener('change', () => {
     activeUntil = 0;

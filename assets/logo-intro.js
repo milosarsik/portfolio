@@ -7,7 +7,7 @@
   const source = logo?.dataset.revealSrc;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const navigation = window.performance.getEntriesByType('navigation')[0];
-  const key = 'milos-arsik.logo-intro.v2';
+  const key = 'milos-arsik.logo-intro.v3';
 
   if (!intro?.showModal || !source || !skip || reducedMotion.matches
       || window.location.hash || window.scrollY > 0 || navigation?.type === 'back_forward') return;
@@ -29,13 +29,14 @@
 
   function dismiss(focusMain = false) {
     moveFocus ||= focusMain;
-    if (!intro.open || intro.hasAttribute('data-exiting')) return;
-    if (reducedMotion.matches) {
+    if (!intro.open) return;
+    if (focusMain || reducedMotion.matches) {
       close();
       return;
     }
+    if (intro.hasAttribute('data-exiting')) return;
     intro.setAttribute('data-exiting', '');
-    fadeTimer = window.setTimeout(close, 225);
+    fadeTimer = window.setTimeout(close, 210);
   }
 
   try {
@@ -44,7 +45,7 @@
     return;
   }
 
-  const hardStop = window.setTimeout(close, 2400);
+  const hardStop = window.setTimeout(close, 4150);
 
   try {
     window.sessionStorage.setItem(key, 'seen');
@@ -79,7 +80,7 @@
     if (!intro.open || intro.hasAttribute('data-exiting')) return;
     logo.replaceWith(reveal);
     particles?.reveal(reveal);
-    revealTimer = window.setTimeout(dismiss, 1690);
+    revealTimer = window.setTimeout(dismiss, 3660);
   }, { once: true });
   reveal.addEventListener('error', () => dismiss(), { once: true });
   reveal.src = source;
@@ -166,8 +167,8 @@
       if (!dialog.open) return;
       const age = (now - opened) / 1000;
       const drawn = revealStart === undefined ? 0 : Math.max(0, (now - revealStart) / 1000);
-      const light = Math.sin(eased(drawn, .32, 1.2) * Math.PI);
-      const fade = 1 - eased(drawn, .98, 1.6);
+      const light = Math.sin(eased(drawn, .45, 1.7) * Math.PI);
+      const fade = 1 - eased(drawn, 2.45, 3.48);
       context.clearRect(0, 0, width, height);
 
       if (fade > 0) {
@@ -175,9 +176,9 @@
         context.drawImage(glows[2], centerX - ringSize, centerY - ringSize, ringSize * 2, ringSize * 2);
 
         for (const dot of dots) {
-          const gather = eased(age, dot.delay, .7 + dot.delay);
-          const dispersal = eased(drawn, .6 + dot.delay, 1.58 + dot.delay);
-          const angle = dot.angle + dot.sweep * (1 - gather) + age * .47 + dispersal * .84;
+          const gather = eased(age, dot.delay, .84 + dot.delay);
+          const dispersal = eased(drawn, 1.94 + dot.delay, 3.48 + dot.delay);
+          const angle = dot.angle + dot.sweep * (1 - gather) + age * .35 + dispersal * .84;
           const radius = ringSize * dot.ring * (1 + (dot.source - 1) * (1 - gather) + dispersal * dot.escape);
           const x = Math.cos(angle) * radius;
           const y = Math.sin(angle) * radius * .72 + Math.sin(angle * 3) * ringSize * .035;

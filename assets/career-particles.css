@@ -1,0 +1,63 @@
+.career-emblem .career-emblem-trigger {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  background: transparent;
+  color: var(--accent-ink);
+  pointer-events: auto;
+}
+
+.career-emblem-trigger::after {
+  position: absolute;
+  inset: auto .28rem .28rem auto;
+  width: .75rem;
+  height: .75rem;
+  background:
+    radial-gradient(circle, currentColor 1px, transparent 1.5px) 0 0 / 50% 50%,
+    radial-gradient(circle, currentColor 1px, transparent 1.5px) 100% 100% / 50% 50%;
+  opacity: .68;
+  content: '';
+}
+
+.career-emblem-trigger:is(:hover, :focus-visible)::after {
+  color: var(--cobalt);
+  opacity: 1;
+}
+
+.career-emblem-trigger:focus-visible {
+  outline-offset: 2px;
+}
+
+.career-emblem[data-emblem-kind='shield'] {
+  aspect-ratio: 1.55;
+}
+
+.career-emblem[data-emblem-kind='shield'] img {
+  height: 87%;
+}
+
+.career-emblem[data-emblem-kind='wordmark'] img {
+  width: 95%;
+}
+
+@media (max-width: 42rem) {
+  .career-role:has(.career-emblem[data-emblem-kind='wordmark']) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .career-emblem[data-emblem-kind='wordmark'] {
+    grid-area: 2 / 1;
+    width: min(100%, 15rem);
+    aspect-ratio: 3.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-emblem .career-emblem-trigger { display: none; }
+  .career-emblem[data-emblem-drawn] img { visibility: visible; }
+  .career-emblem[data-emblem-drawn] canvas { visibility: hidden; }
+}
