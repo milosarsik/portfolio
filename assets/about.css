@@ -89,13 +89,6 @@
   margin-bottom: .45rem;
 }
 
-.about-channel h3 img {
-  display: block;
-  width: min(100%, 11rem);
-  height: auto;
-  border-radius: .24rem;
-}
-
 .about-channel p {
   max-width: 39ch;
   color: var(--muted);
