@@ -191,6 +191,11 @@
   color: var(--muted);
 }
 
+.about-oss-items li > a {
+  width: fit-content;
+  min-height: 44px;
+}
+
 .about-integration {
   display: inline-flex;
   min-width: 0;
@@ -227,29 +232,6 @@
   min-height: 32px;
   align-items: center;
   font-size: .86rem;
-}
-
-.about-oss-more {
-  margin-top: .55rem;
-}
-
-.about-oss-more summary {
-  display: list-item;
-  width: fit-content;
-  min-height: 44px;
-  padding: .6rem .3rem .55rem 0;
-  color: var(--accent-ink);
-  cursor: pointer;
-  font-weight: 800;
-}
-
-.about-oss-more summary:hover {
-  text-decoration: underline;
-}
-
-.about-oss-more h4 {
-  margin: .95rem 0 .3rem;
-  font-size: 1rem;
 }
 
 @media (max-width: 53rem) {
