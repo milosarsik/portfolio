@@ -2,6 +2,8 @@ import { particleShades, randomSequence, readLogoMask } from './particle-field.j
 
 const smooth = (value) => value * value * (3 - 2 * value);
 const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
+const assemblyThreshold = .42;
+const assemblyDuration = 1600;
 const luminance = (pixels, offset) =>
   pixels[offset] * .2126 + pixels[offset + 1] * .7152 + pixels[offset + 2] * .0722;
 const figures = [...document.querySelectorAll('[data-career-emblem]')];
@@ -103,13 +105,15 @@ async function makeEmblem(source, kind) {
 }
 
 function drawEmblem(entry, spread, jiggle, hover, now) {
-  const { context, artwork, kind, width, height } = entry;
+  const { context, artwork, kind, width, height, outset, reach, burst } = entry;
   const fitWidth = Math.min(width * (kind === 'wordmark' ? .96 : .9),
     height * (kind === 'shield' ? .88 : .74) * artwork.aspect);
   const fitHeight = fitWidth / artwork.aspect;
   const dotScale = clamp(width / 185, .63, 1.12);
-  const offset = spread * clamp(height / 116, .37, 1.1);
-  const strength = (hover?.strength ?? 0) * (1 - spread);
+  const burstAmount = burst?.amount ?? 0;
+  const dispersion = Math.max(spread, burstAmount);
+  const offset = spread * (1 - burstAmount) * clamp(height / 116, .37, 1.1);
+  const strength = (hover?.strength ?? 0) * (1 - dispersion);
   const pointerX = (hover?.x ?? .5) * width;
   const pointerY = (hover?.y ?? .5) * height;
   const fieldRadius = clamp(Math.min(width, height) * .76, 32, 105);
@@ -118,8 +122,8 @@ function drawEmblem(entry, spread, jiggle, hover, now) {
   const waveY = strength ? Math.cos(now * .015) : 0;
   const driftX = strength * (1.9 * waveX + (pointerX / width - .5) * 3.5);
   const driftY = strength * (1.15 * waveY + (pointerY / height - .5) * 2.75);
-  context.clearRect(0, 0, width, height);
-  const settled = artwork.underlay ? 1 - smooth(clamp(spread / .55, 0, 1)) : 0;
+  context.clearRect(-outset, -outset, width + 2 * outset, height + 2 * outset);
+  const settled = artwork.underlay ? 1 - smooth(clamp(dispersion / .55, 0, 1)) : 0;
   if (settled > 0) {
     context.globalAlpha = settled * (kind === 'shield' ? .56 : .68);
     context.drawImage(artwork.underlay,
@@ -127,14 +131,22 @@ function drawEmblem(entry, spread, jiggle, hover, now) {
       (height - fitHeight) * .5 + jiggle * .4 + driftY,
       fitWidth, fitHeight);
   }
-  context.globalAlpha = .99 - spread * .46 - settled * .33;
+  context.globalAlpha = .99 - dispersion * .28 - settled * .33;
 
-  for (const { color, points } of artwork.shades) {
+  for (const [shadeIndex, { color, points }] of artwork.shades.entries()) {
+    const flights = burst?.flights[shadeIndex];
     context.fillStyle = color;
     context.beginPath();
-    for (const { x, y, offsetX, offsetY, radius } of points) {
+    for (let index = 0; index < points.length; index += 1) {
+      const { x, y, offsetX, offsetY, radius } = points[index];
       let px = width * .5 + x * fitWidth + offsetX * (offset + jiggle / 54);
       let py = height * .5 + y * fitHeight + offsetY * (offset + jiggle / 40);
+      if (flights) {
+        const flight = flights[index];
+        const bend = flight.bend * burst.curve;
+        px += (flight.x * burstAmount - flight.y * bend + flight.fromX * burst.carry) * reach;
+        py += (flight.y * burstAmount + flight.x * bend + flight.fromY * burst.carry) * reach;
+      }
       if (strength) {
         const dx = px - pointerX;
         const dy = py - pointerY;
@@ -170,15 +182,46 @@ function advanceHover(entry, now) {
   return hover;
 }
 
+function startBurst(entry, now) {
+  const previous = entry.burst;
+  const flights = entry.artwork.shades.map(({ points }, shadeIndex) => points.map((_, index) => {
+    const angle = Math.random() * Math.PI * 2;
+    const distance = .24 + Math.sqrt(Math.random()) * .76;
+    const bend = Math.random() * 2 - 1;
+    const prior = previous?.flights[shadeIndex][index];
+    let fromX = 0;
+    let fromY = 0;
+    if (prior) {
+      const turn = prior.bend * previous.curve;
+      fromX = prior.x * previous.amount - prior.y * turn + prior.fromX * previous.carry;
+      fromY = prior.y * previous.amount + prior.x * turn + prior.fromY * previous.carry;
+    }
+    return { x: Math.cos(angle) * distance, y: Math.sin(angle) * distance, bend, fromX, fromY };
+  }));
+  entry.burst = { start: now, flights, amount: 0, curve: 0, carry: 1 };
+}
+
 function advanceBurst(entry, now) {
-  const elapsed = now - entry.burst.start;
-  if (elapsed < 185) {
-    return entry.burst.from + (1 - entry.burst.from) * smooth(clamp(elapsed / 185, 0, 1));
+  const burst = entry.burst;
+  if (!burst) return;
+
+  const elapsed = now - burst.start;
+  const outwardDuration = 360;
+  const totalDuration = 1380;
+  if (elapsed >= totalDuration) {
+    entry.burst = null;
+    return;
   }
-  if (elapsed < 245) return 1;
-  if (elapsed < 875) return 1 - smooth((elapsed - 245) / 630);
-  entry.burst = null;
-  return 0;
+
+  if (elapsed < outwardDuration) {
+    burst.carry = (1 - elapsed / outwardDuration) ** 3;
+    burst.amount = 1 - burst.carry;
+    burst.curve = .65 * burst.amount * burst.carry;
+  } else {
+    burst.carry = 0;
+    burst.amount = 1 - smooth((elapsed - outwardDuration) / (totalDuration - outwardDuration));
+    burst.curve = -.95 * burst.amount * (1 - burst.amount);
+  }
 }
 
 function mountCareerParticles(elements) {
@@ -232,19 +275,26 @@ function mountCareerParticles(elements) {
         const height = entry.figure.clientHeight;
         if (!width || !height) continue;
         const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        const reach = clamp(width * .69, 92, 174);
+        const outset = Math.ceil(reach + 36);
         entry.width = width;
         entry.height = height;
-        entry.canvas.width = Math.round(width * dpr);
-        entry.canvas.height = Math.round(height * dpr);
-        entry.context.setTransform(dpr, 0, 0, dpr, 0, 0);
+        entry.reach = reach;
+        entry.outset = outset;
+        entry.canvas.style.setProperty('--emblem-outset', `${outset}px`);
+        entry.canvas.width = Math.ceil((width + 2 * outset) * dpr);
+        entry.canvas.height = Math.ceil((height + 2 * outset) * dpr);
+        entry.context.setTransform(dpr, 0, 0, dpr, outset * dpr, outset * dpr);
         entry.redraw = false;
       }
 
-      entry.arrival ??= now;
-      const arrival = clamp((now - entry.arrival) / 700, 0, 1);
-      const spread = entry.burst ? advanceBurst(entry, now) : .72 * (1 - smooth(arrival));
+      if (entry.readyToAssemble) entry.arrival ??= now;
+      const arrival = entry.arrival === undefined ? 0 : clamp((now - entry.arrival) / assemblyDuration, 0, 1);
+      const spread = .9 * (1 - smooth(arrival));
+      const burstDrawn = !!entry.burst;
+      advanceBurst(entry, now);
       const hover = advanceHover(entry, now);
-      if (resized || spread !== entry.spread || jiggle !== entry.jiggle || hover || entry.hoverDrawn) {
+      if (resized || burstDrawn || spread !== entry.spread || jiggle !== entry.jiggle || hover || entry.hoverDrawn) {
         drawEmblem(entry, spread, jiggle, hover, now);
         entry.spread = spread;
         entry.jiggle = jiggle;
@@ -255,7 +305,8 @@ function mountCareerParticles(elements) {
         entry.figure.setAttribute('data-emblem-drawn', '');
         entry.button.hidden = false;
       }
-      stillMoving ||= arrival < 1 || !!entry.burst || !!hover || (pulse < 1 && pulseStrength !== 0);
+      stillMoving ||= (entry.arrival !== undefined && arrival < 1)
+        || !!entry.burst || !!hover || (pulse < 1 && pulseStrength !== 0);
     }
 
     if (stillMoving) schedule();
@@ -301,25 +352,29 @@ function mountCareerParticles(elements) {
     entry.button.addEventListener('pointercancel', endHover, { passive: true });
     entry.button.addEventListener('click', () => {
       if (reducedMotion.matches || !entry.artwork) return;
-      entry.burst = { start: performance.now(), from: entry.spread };
+      const now = performance.now();
+      entry.arrival ??= now;
+      startBurst(entry, now);
       schedule();
     });
   }
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((intersections) => {
-      for (const { target, isIntersecting } of intersections) {
+      for (const { target, isIntersecting, intersectionRatio } of intersections) {
         const entry = entries.get(target);
         entry.visible = isIntersecting;
+        entry.readyToAssemble = isIntersecting && intersectionRatio >= assemblyThreshold;
         if (isIntersecting) load(entry);
         else entry.hover = null;
       }
       schedule();
-    });
+    }, { threshold: [0, assemblyThreshold] });
     elements.forEach((element) => observer.observe(element));
   } else {
     entries.forEach((entry) => {
       entry.visible = true;
+      entry.readyToAssemble = true;
       load(entry);
     });
   }
@@ -338,7 +393,7 @@ function mountCareerParticles(elements) {
       if (reducedMotion.matches) {
         entry.figure.removeAttribute('data-emblem-drawn');
         entry.button.hidden = true;
-        entry.arrival = 0;
+        entry.arrival = undefined;
         entry.burst = null;
         entry.hover = null;
         entry.redraw = true;

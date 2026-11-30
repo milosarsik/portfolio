@@ -1,3 +1,15 @@
+#work {
+  overflow-x: clip;
+}
+
+.career-emblem canvas {
+  top: calc(-1 * var(--emblem-outset, 0px));
+  left: calc(-1 * var(--emblem-outset, 0px));
+  width: calc(100% + 2 * var(--emblem-outset, 0px));
+  height: calc(100% + 2 * var(--emblem-outset, 0px));
+  pointer-events: none;
+}
+
 .career-emblem .career-emblem-trigger {
   position: absolute;
   z-index: 1;
