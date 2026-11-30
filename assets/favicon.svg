@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#052BCB"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M9 31V17l6.5 8L22 17v14m4 0 6.8-14 6.7 14m-11.3-4.5h9.2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -43 286 286" width="48" height="48" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Cascade Open Join MA monogram, Crossbar Fade</title>
+  <defs>
+    <linearGradient id="cascade-gradient" gradientUnits="userSpaceOnUse" x1="180" y1="74" x2="206" y2="88">
+      <stop offset="0" stop-color="#111112" />
+      <stop offset="0.17" stop-color="#111112" />
+      <stop offset="0.93" stop-color="#062BCB" />
+      <stop offset="1" stop-color="#062BCB" />
+    </linearGradient>
+  </defs>
+  <rect x="20" y="-43" width="286" height="286" rx="56" fill="#ffffff" />
+  <path d="M155,85 177,85 177,25 153,25 109,89 65,25 42,25 42,130 64,130 64,61 109,130 165.919,130 142,175 166,175 189.5,130 236,130 259,175 284,175 225,64 201,64 177.081,109 122.606,109 155,59Z M213,85 225.267,109 200.467,109Z" fill-rule="evenodd" fill="url(#cascade-gradient)" />
+</svg>

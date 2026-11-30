@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 17 258 166" width="258" height="166" role="img" aria-labelledby="logo-title">
+    <title id="logo-title">Cascade Open Join MA monogram, Crossbar Fade</title>
+    <defs><linearGradient id="cascade-gradient" gradientUnits="userSpaceOnUse" x1="180" y1="74" x2="206" y2="88"><stop offset="0" stop-color="#111112"/><stop offset="0.17" stop-color="#111112"/><stop offset="0.93" stop-color="#062BCB"/><stop offset="1" stop-color="#062BCB"/></linearGradient></defs>
+    <path d="M155,85 177,85 177,25 153,25 109,89 65,25 42,25 42,130 64,130 64,61 109,130 165.919,130 142,175 166,175 189.5,130 236,130 259,175 284,175 225,64 201,64 177.081,109 122.606,109 155,59Z M213,85 225.267,109 200.467,109Z" fill-rule="evenodd" fill="url(#cascade-gradient)"/>
+</svg>
