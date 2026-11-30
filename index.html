@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F4F0E5">
-  <meta name="description" content="Software by Milos Arsik. Explore my projects and Unemployed Code courses.">
-  <title>Milos Arsik · Portfolio</title>
+  <meta name="theme-color" content="#111321">
+  <meta name="description" content="Milos Arsik’s work experience in DevOps, software delivery, and production AI integrations.">
+  <title>Milos Arsik | Software and DevOps Engineer</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
   <link rel="stylesheet" href="./assets/key-scene.css">
@@ -18,27 +18,123 @@
     <div class="wrap header-inner">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M</span><span>Milos Arsik</span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#work">Work</a>
+        <a href="#work">Experience</a>
         <a href="#about">About</a>
         <a class="nav-code" href="https://unemployed-code.vercel.app/">Unemployed Code</a>
       </nav>
     </div>
   </header>
   <main id="main">
-    <section class="wrap hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Software developer</p>
-        <h1 id="hero-title">Milos Arsik<span>.</span></h1>
-        <p>I build software and share how I solve problems, from the first example to working code.</p>
-        <div class="actions">
-          <a class="button button-primary" href="#work">Explore my work</a>
-          <a class="button button-outline" href="https://unemployed-code.vercel.app/">Browse courses</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-geometry" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Software &amp; DevOps Engineer</p>
+        <h1 id="hero-title"><span>Milos</span> <span>Arsik</span></h1>
+        <div class="hero-bottom">
+          <p>I build reliable software systems, from CI/CD and software supply-chain security to production AI integrations.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#work">View work experience</a>
+            <a class="button button-outline" href="https://unemployed-code.vercel.app/">Unemployed Code</a>
+          </div>
         </div>
       </div>
-      <figure class="hero-photo">
-        <img src="./assets/array-keys.webp" alt="Translucent blue keys numbered 4, 8, 15, and 16" width="1200" height="900" fetchpriority="high">
-        <figcaption><code>values = [4, 8, 15, 16, 23, 42]</code></figcaption>
-      </figure>
+    </section>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap section-space">
+        <div class="section-head">
+          <h2 id="work-title">Work experience</h2>
+        </div>
+        <ol class="career-timeline" data-career-timeline>
+          <li class="career-entry">
+            <p class="career-date">Jan 2022 to Oct 2026</p>
+            <div class="career-role">
+              <header>
+                <h3>Nokia</h3>
+                <p>DevOps Engineer</p>
+              </header>
+              <ul>
+                <li>Owned production reliability across 700+ Jenkins and GitLab pipelines. Automated recurring fixes and reduced mean time to recovery by 45%.</li>
+                <li>Built and deployed a software bill of materials and vulnerability-tracing platform covering 20,000+ component records. Tracing vulnerabilities to their source and reconciling the inventory took about an hour, down from days.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="career-entry">
+            <p class="career-date">Jan 2023 to Aug 2025</p>
+            <div class="career-role">
+              <header>
+                <h3>Envyro</h3>
+                <p>Co-founder, Engineering</p>
+              </header>
+              <ul>
+                <li>Led delivery of 50+ AI-agent, voice, automation, and integration projects for 30+ clients, covering architecture through production support.</li>
+                <li>Delivered 20+ TypeScript and Node.js integrations and enterprise AI-agent implementations using Botpress, including authentication, retry handling, telemetry, and automated testing.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="career-entry">
+            <p class="career-date">May 2021 to Jan 2022</p>
+            <div class="career-role">
+              <header>
+                <h3>General Dynamics Mission Systems</h3>
+                <p>DevOps Engineer</p>
+              </header>
+              <ul>
+                <li>Built containerized build and test infrastructure with GitLab CI/CD for 100+ products, reducing build failures by 35% and deployment time by 40%.</li>
+                <li>Built an integration service that synchronized 70,000+ IBM Rational Team Concert work items across production instances using checkpointing, retries, and failure recovery.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="career-entry">
+            <p class="career-date">Sep 2020 to May 2021</p>
+            <div class="career-role">
+              <header>
+                <h3>Royal Bank of Canada</h3>
+                <p>Software Engineer</p>
+              </header>
+              <ul>
+                <li>Built an AWS forecasting platform with Python and Apache Spark that delivered five-year revenue forecasts by location through a REST API and an interactive heat map of Canada.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="career-entry">
+            <p class="career-date">May 2020 to Sep 2020</p>
+            <div class="career-role">
+              <header>
+                <h3>General Dynamics Mission Systems</h3>
+                <p>Software Engineer Intern</p>
+              </header>
+              <ul>
+                <li>Built a real-time Jira and Jenkins dashboard and automated test reporting, reducing test triage time by 50%.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="career-entry">
+            <p class="career-date">May 2019 to Sep 2019</p>
+            <div class="career-role">
+              <header>
+                <h3>London Hydro</h3>
+                <p>Software Engineer Intern</p>
+              </header>
+              <ul>
+                <li>Owned Jenkins CI/CD for GCP-hosted APIs and websites, reducing release time by 75%.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-inner section-space">
+        <h2 id="about-title">About me</h2>
+        <div>
+          <p>I’m a software engineer with a Bachelor of Software Engineering from the University of Western Ontario. My work spans build infrastructure, developer tooling, and software integrations.</p>
+          <p>I also run Unemployed Code, where I teach data structures and algorithms through written lessons and interactive examples.</p>
+          <div class="actions">
+            <a class="button button-primary" href="https://unemployed-code.vercel.app/">Visit Unemployed Code</a>
+            <a class="button button-outline" href="https://www.linkedin.com/in/milosarsik14/">Connect on LinkedIn</a>
+          </div>
+        </div>
+      </div>
     </section>
     <section class="key-scene" aria-labelledby="key-scene-title" data-key-scene>
       <div class="wrap key-scene-inner">
@@ -50,43 +146,6 @@
         <div class="key-scene-art" data-key-scene-art aria-hidden="true"></div>
       </div>
     </section>
-    <section class="work" id="work" aria-labelledby="work-title">
-      <div class="wrap section-space">
-        <div class="section-head">
-          <h2 id="work-title">Selected work</h2>
-          <a class="button button-outline" href="https://github.com/milosarsik">GitHub profile</a>
-        </div>
-        <div class="project-grid">
-          <a class="project" href="https://github.com/milosarsik/algorithms">
-            <div class="project-art algorithm-art" aria-hidden="true">
-              <div class="algorithm-plot">
-                <span>0</span><span>1</span><b>2</b><span>3</span><span>4</span><span>5</span>
-              </div>
-            </div>
-            <div class="project-copy">
-              <span class="eyebrow">Study notes and solutions</span>
-              <h3>Algorithms</h3>
-              <p>My working notes on data structures and problem-solving patterns, with implementations and LeetCode solutions.</p>
-              <span class="project-link">View repository</span>
-            </div>
-          </a>
-          <a class="project" href="https://github.com/milosarsik/Sketchpad">
-            <div class="project-art sketch-art" aria-hidden="true">
-              <div class="sketch-window">
-                <div class="sketch-tools"><i></i><i></i><i></i></div>
-                <div class="sketch-canvas"><i></i><i></i><i></i></div>
-              </div>
-            </div>
-            <div class="project-copy">
-              <span class="eyebrow">JavaFX desktop app</span>
-              <h3>Sketchpad</h3>
-              <p>A drawing app with a canvas and tools for making sketches.</p>
-              <span class="project-link">View repository</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
     <section class="wrap workshop section-space" id="binary-search" aria-labelledby="workshop-title">
       <div class="workshop-copy">
         <h2 id="workshop-title">Try binary search</h2>
@@ -95,25 +154,6 @@
       <section class="algorithm-demo" aria-label="Interactive binary search" data-algorithm-demo>
         <noscript><h2>Binary search</h2><p>Enable JavaScript to step through the search.</p></noscript>
       </section>
-    </section>
-    <section class="wrap study" aria-labelledby="study-title">
-      <div>
-        <h2 id="study-title">Unemployed Code</h2>
-        <p>Work through the concepts, solve a problem, and practice explaining your reasoning.</p>
-        <a class="button button-primary" href="https://unemployed-code.vercel.app/">Browse the courses</a>
-      </div>
-      <nav class="study-links" aria-label="Unemployed Code courses">
-        <a href="https://unemployed-code.vercel.app/course.html?course=dsa">Data structures &amp; algorithms</a>
-        <a href="https://unemployed-code.vercel.app/course.html?course=leetcode">LeetCode</a>
-        <a href="https://unemployed-code.vercel.app/course.html?course=interviews">Technical interviews</a>
-      </nav>
-    </section>
-    <section class="wrap about section-space" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About me</h2>
-      <div>
-        <p>I’m Milos. I use this site to keep my projects and study notes in one place. I started Unemployed Code to share how a solution comes together, from the first example to the final implementation.</p>
-        <a class="button button-outline" href="https://www.linkedin.com/in/milosarsik14/">Connect on LinkedIn</a>
-      </div>
     </section>
   </main>
   <footer class="site-footer">

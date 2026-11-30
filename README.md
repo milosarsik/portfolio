@@ -1,6 +1,6 @@
 # Milos Arsik · Portfolio
 
-A static portfolio with an interactive binary-search demo. Unemployed Code is a separate site in the [unemployed-code repository](https://github.com/milosarsik/unemployed-code).
+A static portfolio with a reverse-chronological work experience timeline and an interactive binary-search demo. Unemployed Code is a separate site in the [unemployed-code repository](https://github.com/milosarsik/unemployed-code).
 
 ## Preview locally
 
