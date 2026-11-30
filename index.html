@@ -7,10 +7,10 @@
   <meta name="description" content="Milos Arsik’s work experience, technical skills, education, and certifications in software engineering and DevOps.">
   <title>Milos Arsik | Software and DevOps Engineer</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/site.css?v=light">
-  <script defer src="./assets/profile.js"></script>
+  <link rel="stylesheet" href="./assets/site.css?v=browse">
+  <script defer src="./assets/profile.js?v=browse"></script>
 </head>
-<body class="portfolio">
+<body class="portfolio" id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -22,6 +22,9 @@
         <a href="#about">About</a>
       </nav>
       <a class="nav-code" href="https://unemployed-code.vercel.app/">Unemployed Code</a>
+      <button class="directory-trigger" type="button" data-directory-open aria-haspopup="dialog" aria-controls="site-directory" hidden>
+        <span class="directory-icon" aria-hidden="true"></span>Menu
+      </button>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -33,18 +36,31 @@
         </div>
         <div class="hero-intro">
           <p>I build reliable software systems, from CI/CD and software supply-chain security to production AI integrations.</p>
-          <a class="button button-primary" href="#work">View work experience</a>
+          <nav class="hero-destinations" aria-label="Explore the portfolio">
+            <a href="#work">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+          </nav>
         </div>
       </div>
     </section>
     <div class="profile-content">
-      <section class="work" id="work" aria-labelledby="work-title">
+      <section class="work" id="work" tabindex="-1" aria-labelledby="work-title">
         <div class="wrap section-space">
           <div class="section-head">
             <h2 id="work-title">Work experience</h2>
           </div>
+          <div class="career-controls" data-career-controls hidden>
+            <div class="career-filters" role="group" aria-label="Filter work experience">
+              <button type="button" aria-pressed="true" data-career-filter="all">All experience</button>
+              <button type="button" aria-pressed="false" data-career-filter="engineering">Engineering</button>
+              <button type="button" aria-pressed="false" data-career-filter="founder">Entrepreneurship</button>
+              <button type="button" aria-pressed="false" data-career-filter="internship">Internships</button>
+            </div>
+            <p class="career-filter-status" role="status" data-career-status></p>
+          </div>
           <ol class="career-timeline" data-career-timeline>
-            <li class="career-entry">
+            <li class="career-entry" data-role-track="engineering">
               <p class="career-date">Jan 2022 to Oct 2026</p>
               <div class="career-role">
                 <header><h3>Nokia</h3><p>DevOps Engineer</p></header>
@@ -69,7 +85,7 @@
                 </details>
               </div>
             </li>
-            <li class="career-entry">
+            <li class="career-entry" data-role-track="founder">
               <p class="career-date">Jan 2023 to Aug 2025</p>
               <div class="career-role">
                 <header><h3>Envyro</h3><p>Co-founder, Engineering</p></header>
@@ -80,7 +96,7 @@
                 </ul>
               </div>
             </li>
-            <li class="career-entry">
+            <li class="career-entry" data-role-track="engineering">
               <p class="career-date">May 2021 to Jan 2022</p>
               <div class="career-role">
                 <header><h3>General Dynamics Mission Systems</h3><p>DevOps Engineer</p></header>
@@ -90,7 +106,7 @@
                 </ul>
               </div>
             </li>
-            <li class="career-entry">
+            <li class="career-entry" data-role-track="engineering">
               <p class="career-date">Sep 2020 to May 2021</p>
               <div class="career-role">
                 <header><h3>Royal Bank of Canada</h3><p>Software Engineer</p></header>
@@ -100,7 +116,7 @@
                 </ul>
               </div>
             </li>
-            <li class="career-entry">
+            <li class="career-entry" data-role-track="internship">
               <p class="career-date">May 2020 to Sep 2020</p>
               <div class="career-role">
                 <header><h3>General Dynamics Mission Systems</h3><p>Software Engineer Intern</p></header>
@@ -110,7 +126,7 @@
                 </ul>
               </div>
             </li>
-            <li class="career-entry">
+            <li class="career-entry" data-role-track="internship">
               <p class="career-date">May 2019 to Sep 2019</p>
               <div class="career-role">
                 <header><h3>London Hydro</h3><p>Software Engineer Intern</p></header>
@@ -124,7 +140,7 @@
         </div>
       </section>
 
-      <section class="profile-section skills" id="skills" aria-labelledby="skills-title">
+      <section class="profile-section skills" id="skills" tabindex="-1" aria-labelledby="skills-title">
         <div class="wrap section-space">
           <div class="section-head"><h2 id="skills-title">Tools and languages</h2></div>
           <div class="skills-search" data-skill-controls hidden>
@@ -191,7 +207,7 @@
         </div>
       </section>
 
-      <section class="wrap profile-section section-space" id="education" aria-labelledby="education-title">
+      <section class="wrap profile-section section-space" id="education" tabindex="-1" aria-labelledby="education-title">
         <div class="section-head"><h2 id="education-title">Education and certifications</h2></div>
         <ul class="profile-records">
           <li class="profile-record"><h3>Bachelor of Engineering Science in Software Engineering</h3><p>Western University, 2017 to 2021</p></li>
@@ -210,7 +226,7 @@
           </dl>
         </div>
       </section>
-      <section class="about" id="about" aria-labelledby="about-title">
+      <section class="about" id="about" tabindex="-1" aria-labelledby="about-title">
         <div class="wrap about-inner section-space">
           <div class="section-head"><h2 id="about-title">About</h2></div>
           <div class="about-content">
@@ -236,8 +252,49 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M</span><span>Milos Arsik</span></a>
-      <nav aria-label="Footer"><a href="https://unemployed-code.vercel.app/">Unemployed Code</a><a href="https://github.com/milosarsik">GitHub</a><a href="https://www.linkedin.com/in/milosarsik14/">LinkedIn</a></nav>
+      <nav class="footer-directory" aria-label="Site index">
+        <div>
+          <p>Portfolio</p>
+          <a href="#work">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#about">About</a>
+        </div>
+        <div>
+          <p>Elsewhere</p>
+          <a href="https://unemployed-code.vercel.app/">Unemployed Code</a>
+          <a href="https://github.com/milosarsik">GitHub</a>
+          <a href="https://www.linkedin.com/in/milosarsik14/">LinkedIn</a>
+        </div>
+      </nav>
+      <a class="back-to-top" href="#top">Back to top</a>
     </div>
   </footer>
+  <dialog class="site-directory" id="site-directory" aria-labelledby="directory-title">
+    <div class="directory-sheet">
+      <div class="directory-heading">
+        <h2 id="directory-title">Milos Arsik</h2>
+        <form method="dialog">
+          <button class="directory-close" type="submit" autofocus>Close</button>
+        </form>
+      </div>
+      <nav class="directory-links" aria-label="Site menu" data-profile-nav>
+        <details open>
+          <summary>Portfolio</summary>
+          <a href="#work">Work experience</a>
+          <a href="#skills">Tools and languages</a>
+          <a href="#education">Education and certifications</a>
+          <a href="#about">About</a>
+        </details>
+        <details>
+          <summary>Elsewhere</summary>
+          <a href="https://unemployed-code.vercel.app/">Unemployed Code</a>
+          <a href="https://github.com/milosarsik">GitHub</a>
+          <a href="https://www.linkedin.com/in/milosarsik14/">LinkedIn</a>
+        </details>
+      </nav>
+      <a class="back-to-top" href="#top">Back to top</a>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -19,22 +19,24 @@
   function updateTimeline(readingLine) {
     if (!rows.length) return;
 
+    const visibleRows = rows.filter((row) => !row.hidden);
     const bounds = timeline.getBoundingClientRect();
-    const marker = getComputedStyle(rows[0], '::before');
+    const markerRow = visibleRows[0] ?? rows[0];
+    const marker = getComputedStyle(markerRow, '::before');
     const markerTop = Number.parseFloat(marker.top);
     const markerHeight = Number.parseFloat(marker.height);
     const markerOffset = (Number.isFinite(markerTop) ? markerTop : 34)
       + (Number.isFinite(markerHeight) ? markerHeight / 2 : 0)
-      + rows[0].clientTop;
-    const markers = rows.map((row) => row.getBoundingClientRect().top + markerOffset);
-    const start = markers[0];
-    const length = Math.max(0, markers[markers.length - 1] - start);
-    const fraction = length ? Math.max(0, Math.min(1, (readingLine - start) / length)) : 1;
+      + markerRow.clientTop;
+    const markers = visibleRows.map((row) => row.getBoundingClientRect().top + markerOffset);
+    const start = markers[0] ?? bounds.top;
+    const length = Math.max(0, (markers.at(-1) ?? start) - start);
+    const fraction = length ? Math.max(0, Math.min(1, (readingLine - start) / length)) : 0;
     let current = null;
 
     if (readingLine <= bounds.bottom) {
       markers.forEach((position, index) => {
-        if (position <= readingLine) current = rows[index];
+        if (position <= readingLine) current = visibleRows[index];
       });
     }
 
@@ -50,20 +52,75 @@
     }
   }
 
+  function initializeCareerFilters() {
+    const controls = document.querySelector('[data-career-controls]');
+    if (!controls || !rows.length) return;
+
+    const buttons = [...controls.querySelectorAll('[data-career-filter]')];
+    const filters = new Set(buttons.map((button) => button.dataset.careerFilter));
+    const status = controls.querySelector('[data-career-status]');
+    let current;
+
+    function applyFilter(filter) {
+      current = filters.has(filter) ? filter : 'all';
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.careerFilter === current));
+      }
+      for (const row of rows) row.hidden = current !== 'all' && row.dataset.roleTrack !== current;
+      const count = rows.filter((row) => !row.hidden).length;
+      status.textContent = `${count} ${count === 1 ? 'role' : 'roles'}`;
+      requestUpdate();
+    }
+
+    function syncWithUrl() {
+      applyFilter(new URLSearchParams(window.location.search).get('experience'));
+    }
+
+    controls.addEventListener('click', (event) => {
+      const filter = event.target.closest('[data-career-filter]')?.dataset.careerFilter;
+      if (!filter || filter === current) return;
+      const url = new URL(window.location.href);
+      if (filter === 'all') url.searchParams.delete('experience');
+      else url.searchParams.set('experience', filter);
+      url.hash = 'work';
+      window.history.pushState(null, '', url);
+      applyFilter(filter);
+    });
+    window.addEventListener('popstate', syncWithUrl);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) syncWithUrl();
+    });
+    controls.hidden = false;
+    syncWithUrl();
+  }
+
+  function initializeDirectory() {
+    const directory = document.querySelector('.site-directory');
+    const trigger = document.querySelector('[data-directory-open]');
+    if (!trigger || typeof directory?.showModal !== 'function') return;
+
+    trigger.hidden = false;
+    trigger.closest('.site-header').setAttribute('data-directory-ready', '');
+    trigger.addEventListener('click', () => directory.showModal());
+    directory.addEventListener('click', (event) => {
+      if (event.target === directory || event.target.closest('a[href]')) directory.close();
+    });
+  }
+
   function updateNavigation(readingLine) {
-    let current = null;
+    let currentSection = null;
     let closestTop = -Infinity;
 
     for (const link of links) {
       const { top } = link.section.getBoundingClientRect();
       if (top <= readingLine && top > closestTop) {
-        current = link.anchor;
+        currentSection = link.section;
         closestTop = top;
       }
     }
 
-    for (const { anchor } of links) {
-      if (anchor === current) {
+    for (const { anchor, section } of links) {
+      if (section === currentSection) {
         if (anchor.getAttribute('aria-current') !== 'location') {
           anchor.setAttribute('aria-current', 'location');
         }
@@ -138,6 +195,8 @@
   }
 
   initializeSkillSearch();
+  initializeCareerFilters();
+  initializeDirectory();
 
   if (rows.length || links.length) {
     window.addEventListener('scroll', requestUpdate, { passive: true });
