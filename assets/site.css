@@ -138,3 +138,18 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .project-art img {
+      scale: 1.12;
+      animation: keycap-travel linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes keycap-travel {
+      from { translate: 0 -5%; }
+      to { translate: 0 5%; }
+    }
+  }
+}
