@@ -1,4 +1,4 @@
-(() => {
+(function startSplash() {
   'use strict';
 
   const intro = document.querySelector('[data-logo-intro]');
@@ -6,11 +6,17 @@
   const skip = intro?.querySelector('[data-logo-intro-skip]');
   const source = logo?.dataset.revealSrc;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const navigation = window.performance.getEntriesByType('navigation')[0];
-  const key = 'milos-arsik.logo-intro.v3';
+  const navigation = window.performance.getEntriesByType?.('navigation')[0];
+  const visualViewport = window.visualViewport;
+  const key = 'milos-arsik.logo-intro.v4';
 
   if (!intro?.showModal || !source || !skip || reducedMotion.matches
-      || window.location.hash || window.scrollY > 0 || navigation?.type === 'back_forward') return;
+      || window.location.hash || window.scrollY > 2 || navigation?.type === 'back_forward') return;
+
+  if (document.hidden) {
+    document.addEventListener('visibilitychange', startSplash, { once: true });
+    return;
+  }
 
   try {
     if (window.sessionStorage.getItem(key)) return;
@@ -22,6 +28,18 @@
   let fadeTimer;
   let moveFocus = false;
   let particles;
+  let displayed = false;
+
+  function fitViewport() {
+    if (visualViewport?.height > 0 && visualViewport.scale <= 1.02) {
+      intro.style.setProperty('--logo-intro-viewport-height', `${visualViewport.height}px`);
+      intro.style.setProperty('--logo-intro-viewport-top', `${Math.max(0, visualViewport.offsetTop)}px`);
+    } else {
+      intro.style.removeProperty('--logo-intro-viewport-height');
+      intro.style.removeProperty('--logo-intro-viewport-top');
+    }
+    particles?.resize();
+  }
 
   function close() {
     if (intro.open) intro.close();
@@ -40,6 +58,7 @@
   }
 
   try {
+    fitViewport();
     intro.showModal();
   } catch {
     return;
@@ -57,11 +76,26 @@
     if (event.matches) close();
   }
 
+  function present(mark) {
+    if (!intro.open || intro.hasAttribute('data-exiting') || displayed) return;
+    displayed = true;
+    window.clearTimeout(assetTimer);
+    if (mark === logo) intro.setAttribute('data-static-mark', '');
+    else logo.after(mark);
+    particles?.reveal(mark);
+    revealTimer = window.setTimeout(dismiss, mark === logo ? 2180 : 3660);
+  }
+
+  const assetTimer = window.setTimeout(() => present(logo), 900);
   intro.addEventListener('close', () => {
     window.clearTimeout(hardStop);
+    window.clearTimeout(assetTimer);
     window.clearTimeout(revealTimer);
     window.clearTimeout(fadeTimer);
     window.removeEventListener('pagehide', close);
+    window.removeEventListener('resize', fitViewport);
+    visualViewport?.removeEventListener('resize', fitViewport);
+    visualViewport?.removeEventListener('scroll', fitViewport);
     reducedMotion.removeEventListener('change', onMotionChange);
     particles?.stop();
     if (moveFocus) document.getElementById('main')?.focus({ preventScroll: true });
@@ -72,17 +106,16 @@
   });
   skip.addEventListener('click', () => dismiss(true));
   window.addEventListener('pagehide', close);
+  window.addEventListener('resize', fitViewport);
+  visualViewport?.addEventListener('resize', fitViewport);
+  visualViewport?.addEventListener('scroll', fitViewport);
   reducedMotion.addEventListener('change', onMotionChange);
+  fitViewport();
 
   const reveal = new Image(258, 166);
   reveal.alt = '';
-  reveal.addEventListener('load', () => {
-    if (!intro.open || intro.hasAttribute('data-exiting')) return;
-    logo.replaceWith(reveal);
-    particles?.reveal(reveal);
-    revealTimer = window.setTimeout(dismiss, 3660);
-  }, { once: true });
-  reveal.addEventListener('error', () => dismiss(), { once: true });
+  reveal.addEventListener('load', () => present(reveal), { once: true });
+  reveal.addEventListener('error', () => present(logo), { once: true });
   reveal.src = source;
 
   // The supplied reveal remains usable even when no 2D drawing context is available.
@@ -134,9 +167,11 @@
     });
 
     const opened = window.performance.now();
+    const interval = window.innerWidth < 640 ? 30 : 15;
     let revealStart;
     let mark = initialMark;
     let frame = 0;
+    let lastPaint = -Infinity;
     let width = 0;
     let height = 0;
     let centerX = 0;
@@ -150,8 +185,10 @@
       height = bounds.height;
       if (!width || !height) return;
       const ratio = Math.min(window.devicePixelRatio || 1, 1.75, Math.sqrt(2400000 / (width * height)));
-      canvas.width = Math.max(1, Math.round(width * ratio));
-      canvas.height = Math.max(1, Math.round(height * ratio));
+      const pixelWidth = Math.max(1, Math.round(width * ratio));
+      const pixelHeight = Math.max(1, Math.round(height * ratio));
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
       context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
       centerX = logoBounds.left - bounds.left + logoBounds.width / 2;
       centerY = logoBounds.top - bounds.top + logoBounds.height / 2;
@@ -165,6 +202,11 @@
 
     function draw(now) {
       if (!dialog.open) return;
+      if (now - lastPaint < interval) {
+        frame = window.requestAnimationFrame(draw);
+        return;
+      }
+      lastPaint = now;
       const age = (now - opened) / 1000;
       const drawn = revealStart === undefined ? 0 : Math.max(0, (now - revealStart) / 1000);
       const light = Math.sin(eased(drawn, .45, 1.7) * Math.PI);
@@ -197,10 +239,10 @@
 
     dialog.prepend(canvas);
     resize();
-    window.addEventListener('resize', resize);
     frame = window.requestAnimationFrame(draw);
 
     return {
+      resize,
       reveal(nextMark) {
         mark = nextMark;
         revealStart = window.performance.now();
@@ -208,7 +250,6 @@
       },
       stop() {
         window.cancelAnimationFrame(frame);
-        window.removeEventListener('resize', resize);
         canvas.remove();
       },
     };

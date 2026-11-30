@@ -1,11 +1,14 @@
-.about-editorial {
+.about-overview,
+.project-columns {
   display: grid;
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
   align-items: start;
   gap: clamp(2rem, 6vw, 5.5rem);
 }
 
-.about-editorial h3 {
+.about-overview { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
+.project-columns { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
+
+.project-columns h3 {
   font-size: clamp(1.15rem, 1.85vw, 1.5rem);
   line-height: 1.25;
 }
@@ -14,6 +17,18 @@
   max-width: 37ch;
   color: var(--ink);
   font-size: clamp(1.04rem, 1.65vw, 1.2rem);
+}
+
+.portfolio-motto {
+  max-width: 27ch;
+  margin: 0;
+  padding: .1rem 0 .1rem 1.15rem;
+  border-inline-start: 2px solid var(--cobalt);
+  color: var(--accent-ink);
+  font-size: clamp(1.24rem, 2.5vw, 1.75rem);
+  font-weight: 750;
+  line-height: 1.38;
+  letter-spacing: -.034em;
 }
 
 .about-socials {
@@ -95,7 +110,7 @@
   text-decoration-thickness: .08em;
 }
 
-.about-showcase > section + section {
+.project-examples > section + section {
   margin-top: 1.55rem;
 }
 
@@ -238,7 +253,8 @@
 }
 
 @media (max-width: 53rem) {
-  .about-editorial {
+  .about-overview,
+  .project-columns {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -85,7 +85,12 @@ button { font: inherit; cursor: pointer; }
   gap: 0 clamp(.6rem, 2.1vw, 1.65rem);
 }
 
-.site-nav { margin-inline-start: auto; }
+.site-nav {
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 0 clamp(.65rem, 1.6vw, 1.15rem);
+  margin-inline-start: auto;
+}
 
 .site-nav a, .nav-code, .footer-inner nav a {
   display: inline-flex;
@@ -181,7 +186,7 @@ button { font: inherit; cursor: pointer; }
   margin-block-start: 1.15rem;
 }
 
-.hero-intro p, .about-inner p {
+.hero-intro p, .projects-inner p, .contact-inner p {
   color: var(--muted);
   font-size: clamp(1.025rem, 1.55vw, 1.16rem);
 }
@@ -505,9 +510,12 @@ body:has(.site-directory[open]) { overflow: hidden; }
   .career-role > :is(ul, details) { grid-column: 1 / -1; }
   .career-emblem { grid-row: 1; align-self: center; }
 }
+@media (max-width: 62rem) {
+  .site-header[data-directory-ready] :is(.site-nav, .nav-code) { display: none; }
+  .site-nav { flex-wrap: wrap; }
+}
 @media (max-width: 53rem) {
   .hero-inner { min-height: 0; }
-  .site-header[data-directory-ready] :is(.site-nav, .nav-code) { display: none; }
 }
 @media (max-width: 42rem) {
   html { scroll-padding-block-start: 7.3rem; }
