@@ -3,89 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta name="description" content="Milos Arsik’s software portfolio and Unemployed Code, a library of DSA notes, LeetCode editorials, and technical interview practice.">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="Software by Milos Arsik. Explore my projects and Unemployed Code courses.">
   <title>Milos Arsik · Portfolio</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/demo.js"></script>
 </head>
 <body class="portfolio">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./" aria-label="Milos Arsik home"><span class="brand-mark" aria-hidden="true">MA</span><span>Milos Arsik</span></a>
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M</span><span>Milos Arsik</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a class="nav-code" href="./unemployed-code/">Unemployed Code</a>
+        <a class="nav-code" href="https://unemployed-code.vercel.app/">Unemployed Code</a>
       </nav>
     </div>
   </header>
-
   <main id="main">
     <section class="wrap hero" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow eyebrow-line">Software portfolio</p>
-        <h1 id="hero-title">Milos<br> Arsik<span class="accent">.</span></h1>
-        <p class="hero-description">I build software and share what I learn about algorithms, coding problems, and technical interviews.</p>
+      <div class="hero-copy">
+        <p class="eyebrow">Software developer</p>
+        <h1 id="hero-title">Milos Arsik<span>.</span></h1>
+        <p>I build software and teach the problem-solving behind it. Explore my projects or try a lesson at Unemployed Code.</p>
         <div class="actions">
-          <a class="button button-primary" href="#work">View my work</a>
-          <a class="button button-outline" href="./unemployed-code/">Explore Unemployed Code</a>
+          <a class="button button-primary" href="#work">Explore my work</a>
+          <a class="button button-outline" href="https://unemployed-code.vercel.app/">Browse courses</a>
         </div>
       </div>
-      <figure class="hero-art">
-        <img src="./assets/array-keys.webp" alt="Four translucent blue keys arranged like the elements of an array" width="1200" height="900" fetchpriority="high">
-      </figure>
+      <section class="algorithm-demo" aria-label="Interactive binary search" data-algorithm-demo>
+        <noscript><h2>Binary search</h2><p>Enable JavaScript to step through the search.</p></noscript>
+      </section>
     </section>
-
-    <section class="wrap work section-space" id="work" aria-labelledby="work-title">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">On GitHub</p>
-          <h2 id="work-title">Selected work<span class="accent">.</span></h2>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap section-space">
+        <div class="section-head">
+          <h2 id="work-title">Selected work</h2>
+          <a class="button button-outline" href="https://github.com/milosarsik">GitHub profile</a>
         </div>
-        <a class="button button-outline" href="https://github.com/milosarsik">GitHub profile</a>
-      </div>
-      <div class="project-grid">
-        <a class="project" href="https://github.com/milosarsik/algorithms">
-          <span class="project-symbol" aria-hidden="true">[&nbsp;]</span>
-          <div><h3>Algorithms</h3><p>My practice log for data structures and algorithms, with study notes and solutions.</p></div>
-          <span class="project-link">View on GitHub</span>
-        </a>
-        <a class="project" href="https://github.com/milosarsik/Sketchpad">
-          <span class="project-symbol" aria-hidden="true">⌗</span>
-          <div><h3>Sketchpad</h3><p>A desktop drawing app built in JavaFX, with a canvas and tools for making sketches.</p></div>
-          <span class="project-link">View on GitHub</span>
-        </a>
+        <div class="project-grid">
+          <a class="project" href="https://github.com/milosarsik/algorithms">
+            <div class="project-art"><img src="./assets/array-keys.webp" alt="" width="1200" height="900" loading="lazy"></div>
+            <div class="project-copy">
+              <span class="eyebrow">Study notes and solutions</span>
+              <h3>Algorithms</h3>
+              <p>My working notes on data structures and problem-solving patterns, with implementations and LeetCode solutions.</p>
+              <span class="project-link">View repository</span>
+            </div>
+          </a>
+          <a class="project" href="https://github.com/milosarsik/Sketchpad">
+            <div class="project-art sketch-art" aria-hidden="true">
+              <div class="sketch-window">
+                <div class="sketch-tools"><i></i><i></i><i></i></div>
+                <div class="sketch-canvas"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <span class="eyebrow">JavaFX desktop app</span>
+              <h3>Sketchpad</h3>
+              <p>A drawing app with a canvas and tools for making sketches.</p>
+              <span class="project-link">View repository</span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
-
-    <section class="wrap code-bridge" aria-labelledby="code-title">
-      <div class="bridge-inner">
-        <div>
-          <p class="eyebrow">My study site</p>
-          <h2 id="code-title">Unemployed Code</h2>
-          <p>Take a course in data structures and algorithms, LeetCode, or technical interviews.</p>
-        </div>
-        <a class="button button-outline" href="./unemployed-code/">Visit Unemployed Code</a>
+    <section class="wrap study" aria-labelledby="study-title">
+      <div>
+        <h2 id="study-title">Unemployed Code</h2>
+        <p>Work through the concepts, solve a problem, and practice explaining your reasoning.</p>
+        <a class="button button-primary" href="https://unemployed-code.vercel.app/">Browse the courses</a>
       </div>
+      <nav class="study-links" aria-label="Unemployed Code courses">
+        <a href="https://unemployed-code.vercel.app/course.html?course=dsa">Data structures &amp; algorithms</a>
+        <a href="https://unemployed-code.vercel.app/course.html?course=leetcode">LeetCode</a>
+        <a href="https://unemployed-code.vercel.app/course.html?course=interviews">Technical interviews</a>
+      </nav>
     </section>
-
-    <section class="wrap about" id="about" aria-labelledby="about-title">
-      <div class="about-inner">
-        <div>
-          <h2 id="about-title">About me<span>.</span></h2>
-          <p>I’m Milos. I use this site to keep my projects and study notes in one place. I started Unemployed Code to share the reasoning behind a solution, from the first example to the final code.</p>
-        </div>
-        <a class="button button-light" href="https://www.linkedin.com/in/milosarsik14/">Connect on LinkedIn</a>
+    <section class="wrap about section-space" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <div>
+        <p>I’m Milos. I use this site to keep my projects and study notes in one place. I started Unemployed Code to share how a solution comes together, from the first example to the final implementation.</p>
+        <a class="button button-outline" href="https://www.linkedin.com/in/milosarsik14/">Connect on LinkedIn</a>
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="./" aria-label="Milos Arsik home"><span class="brand-mark" aria-hidden="true">MA</span><span>Milos Arsik</span></a>
-      <nav aria-label="Footer"><a href="./unemployed-code/">Unemployed Code</a><a href="https://github.com/milosarsik">GitHub</a><a href="https://www.linkedin.com/in/milosarsik14/">LinkedIn</a></nav>
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M</span><span>Milos Arsik</span></a>
+      <nav aria-label="Footer"><a href="https://unemployed-code.vercel.app/">Unemployed Code</a><a href="https://github.com/milosarsik">GitHub</a><a href="https://www.linkedin.com/in/milosarsik14/">LinkedIn</a></nav>
     </div>
   </footer>
 </body>

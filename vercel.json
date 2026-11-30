@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/unemployed-code/:path*",
+      "destination": "https://unemployed-code.vercel.app/:path*",
+      "permanent": false
+    }
+  ]
+}
