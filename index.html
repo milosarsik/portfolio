@@ -13,13 +13,13 @@
   <link rel="stylesheet" href="./assets/career-particles.css?v=profile-refinement">
   <link rel="stylesheet" href="./assets/profile-sections.css?v=flag-orbs">
   <link rel="stylesheet" href="./assets/about.css?v=section-flow">
-  <link rel="stylesheet" href="./assets/envyro-ticker.css">
+  <link rel="stylesheet" href="./assets/envyro-ticker.css?v=client-marks">
   <script defer src="./assets/logo-intro.js?v=blue-sweep"></script>
   <script defer src="./assets/profile.js?v=live-mark"></script>
   <script type="module" src="./assets/ambient-particles.js?v=live-mark"></script>
   <script type="module" src="./assets/career-particles.js?v=emblem-hover"></script>
   <script type="module" src="./assets/flag-particles.js?v=flag-orbs"></script>
-  <script defer src="./assets/envyro-ticker.js"></script>
+  <script defer src="./assets/envyro-ticker.js?v=client-marks"></script>
 </head>
 <body class="portfolio" id="top">
   <canvas class="ambient-particles" data-ambient-particles aria-hidden="true"></canvas>
@@ -237,36 +237,44 @@
                     <h4 id="envyro-ticker-title">Selected Envyro clients and partners</h4>
                     <div class="envyro-ticker-actions">
                       <a href="https://www.envyro.io/case-studies/">Envyro case studies</a>
-                      <button type="button" data-ticker-toggle aria-controls="envyro-ticker-viewport" aria-label="Pause client ticker" hidden>Pause</button>
+                      <button type="button" data-ticker-toggle aria-controls="envyro-ticker-viewport envyro-ticker-secondary" aria-label="Pause client ticker" hidden>Pause</button>
                     </div>
                   </div>
-                  <div class="envyro-ticker-viewport" id="envyro-ticker-viewport" data-ticker-viewport tabindex="0" role="region" aria-label="Envyro client and partner names">
-                    <div class="envyro-ticker-track" data-ticker-track>
-                      <ul class="envyro-ticker-list" role="list">
-                        <li>Durham County</li>
-                        <li>Office Interiors</li>
-                        <li>Nexsyis</li>
-                        <li>Botpress <small>Platform partner</small></li>
-                        <li>sanoLiving</li>
-                        <li>Yohanan Law</li>
-                        <li>Modern Luma</li>
-                        <li>Spacelist</li>
-                        <li>Wildcat Lending</li>
-                        <li>Furniture Fair</li>
-                        <li>Accumine Technologies</li>
-                        <li>Veris Residential</li>
-                        <li>ThriftBooks</li>
-                        <li>Perfectly Content</li>
-                        <li>Cyncly</li>
-                        <li>Series</li>
-                        <li>Specialized Insurance Services</li>
-                        <li>Near Now</li>
-                        <li>Pragmatic Solutions</li>
-                        <li>YTHH</li>
-                        <li>Valgorithm</li>
-                        <li>HRTU</li>
-                        <li>Thrivvy</li>
-                      </ul>
+                  <div class="envyro-ticker-lanes">
+                    <div class="envyro-ticker-viewport" id="envyro-ticker-viewport" data-ticker-viewport tabindex="0" role="region" aria-label="First row of Envyro clients and partners">
+                      <div class="envyro-ticker-track" data-ticker-track>
+                        <ul class="envyro-ticker-list" role="list">
+                          <li><img class="envyro-client-logo" data-geometry="compact" src="./assets/clients/durham-county.webp" alt="Durham County" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><img class="envyro-client-logo" data-geometry="compact" src="./assets/clients/nexsyis.webp" alt="Nexsyis" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><img class="envyro-client-logo" src="./assets/clients/sano-living.webp" alt="sanoLiving" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><span class="envyro-client-wordmark">Modern Luma</span></li>
+                          <li><img class="envyro-client-logo" src="./assets/clients/wildcat-lending.webp" alt="Wildcat Lending" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><span class="envyro-client-lockup"><img class="envyro-client-logo" src="./assets/clients/accumine-technologies.webp" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Accumine Technologies</span></span></li>
+                          <li><img class="envyro-client-logo" src="./assets/clients/thriftbooks.webp" alt="ThriftBooks" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><img class="envyro-client-logo" src="./assets/clients/cyncly.webp" alt="Cyncly" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><img class="envyro-client-logo" src="./assets/clients/specialized-insurance-services.webp" alt="Specialized Insurance Services" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><span class="envyro-client-wordmark">Pragmatic Solutions</span></li>
+                          <li><img class="envyro-client-logo" src="./assets/clients/valgorithm.webp" alt="Valgorithm" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><span class="envyro-client-wordmark">Thrivvy</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="envyro-ticker-viewport" id="envyro-ticker-secondary" data-ticker-viewport tabindex="0" role="region" aria-label="Second row of Envyro clients and partners">
+                      <div class="envyro-ticker-track" data-ticker-track>
+                        <ul class="envyro-ticker-list" role="list">
+                          <li><img class="envyro-client-logo" src="./assets/clients/office-interiors.webp" alt="Office Interiors" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><img class="envyro-client-logo" src="./assets/clients/botpress.webp" alt="Botpress" width="144" height="40" loading="lazy" decoding="async"><small>Platform partner</small></li>
+                          <li><img class="envyro-client-logo" data-tone="light" src="./assets/clients/yohanan-law.webp" alt="Yohanan Law" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><img class="envyro-client-logo" src="./assets/clients/spacelist.webp" alt="Spacelist" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><img class="envyro-client-logo" src="./assets/clients/furniture-fair.webp" alt="Furniture Fair" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><img class="envyro-client-logo" data-tone="light" src="./assets/clients/veris-residential.webp" alt="Veris Residential" width="144" height="40" loading="lazy" decoding="async"></li>
+                          <li><span class="envyro-client-lockup"><img class="envyro-client-logo" src="./assets/clients/perfectly-content.webp" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Perfectly Content</span></span></li>
+                          <li><span class="envyro-client-lockup"><img class="envyro-client-logo" src="./assets/clients/series.webp" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Series</span></span></li>
+                          <li><span class="envyro-client-wordmark">Near Now</span></li>
+                          <li><span class="envyro-client-wordmark">YTHH</span></li>
+                          <li><img class="envyro-client-logo" src="./assets/clients/hrtu.webp" alt="HRTU" width="144" height="40" loading="lazy" decoding="async"></li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 </section>

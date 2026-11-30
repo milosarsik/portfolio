@@ -2,25 +2,36 @@
   'use strict';
 
   const ticker = document.querySelector('[data-envyro-ticker]');
-  const viewport = ticker?.querySelector('[data-ticker-viewport]');
-  const track = ticker?.querySelector('[data-ticker-track]');
-  const list = track?.querySelector('.envyro-ticker-list');
   const toggle = ticker?.querySelector('[data-ticker-toggle]');
-  if (!viewport || !track || !list || !toggle) return;
+  if (!toggle) return;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const row = ticker.closest('.career-entry');
-  const pixelsPerSecond = 32;
+  const lanes = Array.from(ticker.querySelectorAll('[data-ticker-viewport]'), (viewport, index) => {
+    const track = viewport.querySelector('[data-ticker-track]');
+    return {
+      viewport,
+      track,
+      list: track.querySelector('.envyro-ticker-list'),
+      speed: index ? -28 : 31,
+      visible: !('IntersectionObserver' in window),
+      distance: 0,
+      position: 0,
+      repeat: null,
+    };
+  });
+  if (!lanes.length) return;
+
   let wantsPlayback = true;
-  let inView = !('IntersectionObserver' in window);
-  let repeat;
-  let distance = 0;
-  let position = 0;
   let previousTime;
   let frame = 0;
 
+  function canPlay(lane) {
+    return lane.visible && lane.distance > 0;
+  }
+
   function shouldPlay() {
-    return wantsPlayback && !motion.matches && inView && !document.hidden && !row?.hidden && distance > 0;
+    return wantsPlayback && !motion.matches && !document.hidden && !row?.hidden && lanes.some(canPlay);
   }
 
   function stop() {
@@ -38,50 +49,58 @@
 
     const elapsed = previousTime === undefined ? 0 : Math.min(.055, (now - previousTime) / 1000);
     previousTime = now;
-    position = (position + elapsed * pixelsPerSecond) % distance;
-    viewport.scrollLeft = position;
+    for (const lane of lanes) {
+      if (!canPlay(lane)) continue;
+      lane.position = (lane.position + elapsed * lane.speed + lane.distance) % lane.distance;
+      lane.viewport.scrollLeft = lane.position;
+    }
     frame = window.requestAnimationFrame(advance);
   }
 
   function syncPlayback() {
     if (!shouldPlay()) stop();
     else if (!frame) {
-      position = Math.max(0, viewport.scrollLeft) % distance;
+      for (const lane of lanes) {
+        if (lane.distance) lane.position = Math.max(0, lane.viewport.scrollLeft) % lane.distance;
+      }
       frame = window.requestAnimationFrame(advance);
     }
   }
 
   function renderToggle() {
-    toggle.hidden = distance <= 0;
+    toggle.hidden = !lanes.some(({ distance }) => distance > 0);
+    ticker.toggleAttribute('data-ticker-playing', wantsPlayback && !toggle.hidden);
     toggle.textContent = wantsPlayback ? 'Pause' : 'Play';
     toggle.setAttribute('aria-label', wantsPlayback ? 'Pause client ticker' : 'Play client ticker');
   }
 
-  function measure() {
+  function measureLane(lane) {
+    const { viewport, track, list } = lane;
     const width = viewport.clientWidth;
-    if (!width || row?.hidden) {
-      stop();
-      return;
-    }
+    if (!width || row?.hidden) return;
 
     const first = list.getBoundingClientRect();
     if (motion.matches || first.width <= width + 1) {
-      if (repeat) {
-        const originalPosition = distance > 0 ? viewport.scrollLeft % distance : viewport.scrollLeft;
-        repeat.remove();
-        repeat = undefined;
-        viewport.scrollLeft = Math.max(0, Math.min(first.width - width, originalPosition));
+      if (lane.repeat) {
+        const position = lane.distance ? viewport.scrollLeft % lane.distance : viewport.scrollLeft;
+        lane.repeat.remove();
+        lane.repeat = null;
+        viewport.scrollLeft = Math.max(0, Math.min(viewport.scrollWidth - width, position));
       }
-      distance = 0;
+      lane.distance = 0;
     } else {
-      if (!repeat) {
-        repeat = list.cloneNode(true);
-        repeat.setAttribute('aria-hidden', 'true');
-        repeat.setAttribute('inert', '');
-        track.append(repeat);
+      if (!lane.repeat) {
+        lane.repeat = list.cloneNode(true);
+        lane.repeat.setAttribute('aria-hidden', 'true');
+        lane.repeat.setAttribute('inert', '');
+        track.append(lane.repeat);
       }
-      distance = repeat.getBoundingClientRect().left - first.left;
+      lane.distance = lane.repeat.getBoundingClientRect().left - first.left;
     }
+  }
+
+  function measure() {
+    lanes.forEach(measureLane);
     renderToggle();
     syncPlayback();
   }
@@ -99,35 +118,42 @@
     syncPlayback();
   });
 
-  viewport.addEventListener('focusin', pause);
-  viewport.addEventListener('pointerdown', pause, { passive: true });
-  viewport.addEventListener('wheel', (event) => {
-    if (event.deltaX || event.shiftKey) pause();
-  }, { passive: true });
-  viewport.addEventListener('keydown', (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-    const step = Math.max(48, viewport.clientWidth * .16);
+  for (const { viewport, list } of lanes) {
+    viewport.addEventListener('focusin', pause);
+    viewport.addEventListener('pointerdown', pause, { passive: true });
+    viewport.addEventListener('wheel', (event) => {
+      if (event.deltaX || event.shiftKey) pause();
+    }, { passive: true });
+    viewport.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      const step = Math.max(48, viewport.clientWidth * .16);
 
-    event.preventDefault();
-    pause();
-    if (event.key === 'Home') viewport.scrollLeft = 0;
-    else if (event.key === 'End') {
-      const visibleEnd = viewport.getBoundingClientRect().left + viewport.clientLeft + viewport.clientWidth;
-      viewport.scrollLeft = Math.ceil(viewport.scrollLeft + list.getBoundingClientRect().right - visibleEnd);
-    } else viewport.scrollLeft += event.key === 'ArrowLeft' ? -step : step;
-  });
+      event.preventDefault();
+      pause();
+      if (event.key === 'Home') viewport.scrollLeft = 0;
+      else if (event.key === 'End') {
+        const visibleEnd = viewport.getBoundingClientRect().left + viewport.clientLeft + viewport.clientWidth;
+        viewport.scrollLeft = Math.ceil(viewport.scrollLeft + list.getBoundingClientRect().right - visibleEnd);
+      } else viewport.scrollLeft += event.key === 'ArrowLeft' ? -step : step;
+    });
+  }
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      syncPlayback();
-    }).observe(viewport);
+    for (const lane of lanes) {
+      new IntersectionObserver(([entry]) => {
+        lane.visible = entry.isIntersecting;
+        if (lane.visible && lane.distance) lane.position = lane.viewport.scrollLeft % lane.distance;
+        syncPlayback();
+      }).observe(lane.viewport);
+    }
   }
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(measure);
-    observer.observe(viewport);
-    observer.observe(list);
+    for (const { viewport, list } of lanes) {
+      observer.observe(viewport);
+      observer.observe(list);
+    }
   } else {
     window.addEventListener('resize', measure);
     document.fonts?.ready.then(measure);
