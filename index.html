@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111321">
+  <meta name="theme-color" content="#fbfcfe">
   <meta name="description" content="Milos Arsik’s work experience, technical skills, education, and certifications in software engineering and DevOps.">
   <title>Milos Arsik | Software and DevOps Engineer</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/site.css?v=light">
   <script defer src="./assets/profile.js"></script>
 </head>
 <body class="portfolio">
@@ -15,235 +15,222 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M</span><span>Milos Arsik</span></a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" aria-label="Main navigation" data-profile-nav>
         <a href="#work">Experience</a>
         <a href="#skills">Skills</a>
-        <a class="nav-code" href="https://unemployed-code.vercel.app/">Unemployed Code</a>
+        <a href="#education">Education</a>
+        <a href="#about">About</a>
       </nav>
+      <a class="nav-code" href="https://unemployed-code.vercel.app/">Unemployed Code</a>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-geometry" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow">Software &amp; DevOps Engineer</p>
-        <h1 id="hero-title"><span>Milos</span> <span>Arsik</span></h1>
-        <div class="hero-bottom">
+        <div>
+          <h1 id="hero-title">Milos Arsik</h1>
+          <p class="hero-role">Software &amp; DevOps Engineer</p>
+        </div>
+        <div class="hero-intro">
           <p>I build reliable software systems, from CI/CD and software supply-chain security to production AI integrations.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#work">View work experience</a>
-            <a class="button button-outline" href="https://unemployed-code.vercel.app/">Unemployed Code</a>
-          </div>
+          <a class="button button-primary" href="#work">View work experience</a>
         </div>
       </div>
     </section>
-    <div class="profile">
-      <div class="wrap profile-layout">
-        <aside class="profile-rail">
-          <nav aria-label="Profile sections" data-profile-nav>
-            <p class="rail-label">Profile</p>
-            <a href="#work">Experience</a>
-            <a href="#skills">Skills</a>
-            <a href="#education">Education</a>
-            <a href="#about">About</a>
-          </nav>
-        </aside>
-        <div class="profile-content">
-          <section class="work" id="work" aria-labelledby="work-title">
-            <div class="wrap section-space">
-              <div class="section-head">
-                <h2 id="work-title">Work experience</h2>
+    <div class="profile-content">
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="wrap section-space">
+          <div class="section-head">
+            <h2 id="work-title">Work experience</h2>
+          </div>
+          <ol class="career-timeline" data-career-timeline>
+            <li class="career-entry">
+              <p class="career-date">Jan 2022 to Oct 2026</p>
+              <div class="career-role">
+                <header><h3>Nokia</h3><p>DevOps Engineer</p></header>
+                <ul>
+                  <li>Owned production reliability across 700+ Jenkins and GitLab pipelines spanning 10+ product groups. Handled escalations for 400+ incidents and automated recurring fixes, reducing mean time to recovery by 45% and repeat failures by 35%.</li>
+                  <li>Built and deployed a software bill of materials and vulnerability-tracing platform with Dependency-Track, Artifactory, Python, PostgreSQL, and Grafana. It covered 20,000+ component records across 40 product groups and reduced vulnerability tracing and inventory reconciliation from days to about an hour.</li>
+                  <li>Designed, deployed, and operated HashiCorp Vault for three years, serving 150+ engineers at 99.95% availability. Automated configuration, migrations, readiness checks, backups, and recovery validation with Ansible.</li>
+                  <li>Rolled out SonarQube static analysis and shared quality gates across 300+ repositories, reducing late-stage critical defects by about 40%. Built coverage audits, blocker reporting, and Grafana dashboards.</li>
+                </ul>
+                <details class="career-details">
+                  <summary>More from Nokia</summary>
+                  <ul>
+                    <li>Diagnosed Linux and network failures across systemd, Nginx, DNS, TLS, LDAP, and NFS. Used strace, perf, ss, tcpdump, dig, and /proc to restore services and turn recurring failures into proactive health checks.</li>
+                    <li>Built Jenkins monitoring that linked build failures to branch and infrastructure changes, published health metrics through Artifactory and Grafana, and notified developers of persistent failures. Median alert-to-repair time fell to about two hours.</li>
+                    <li>Built a resumable Python pipeline for open-source evaluation. Processed 20,719 repository records and completed 1,356 OSSF Scorecard scans using rate-limit handling and JSONL checkpoints.</li>
+                    <li>Moved SonarQube checks from Jenkins Groovy into reusable Make and Python tooling. Enabled local scanning across 300+ repositories and reduced developer feedback time from one to two hours to under five minutes.</li>
+                    <li>Led the rollout of automated GPG signing for RPM releases using shared Gradle tooling and Chef. Eliminated unsigned release artifacts and reduced manual release verification effort by 80%.</li>
+                    <li>Built a vulnerability management and container security workflow with SonarQube, Grype, CIS Benchmarks, and Jenkins. Aggregating findings by project cut duplicate security tickets by 85% and weekly triage effort by 50%.</li>
+                    <li>Automated Ansible Vault credential rotation in Jenkins with dry-run safeguards and handoff documentation, reducing rekeying effort by about 90%.</li>
+                    <li>Migrated branch approvals to GitLab server hooks, audited the release-gating workflow, and handed it off to the receiving team. Improved Jenkins stability by caching scan plugins and removing circular build dependencies.</li>
+                  </ul>
+                </details>
               </div>
-              <ol class="career-timeline" data-career-timeline>
-                <li class="career-entry">
-                  <p class="career-date">Jan 2022 to Oct 2026</p>
-                  <div class="career-role">
-                    <header><h3>Nokia</h3><p>DevOps Engineer</p></header>
-                    <ul>
-                      <li>Owned production reliability across 700+ Jenkins and GitLab pipelines spanning 10+ product groups. Handled escalations for 400+ incidents and automated recurring fixes, reducing mean time to recovery by 45% and repeat failures by 35%.</li>
-                      <li>Built and deployed a software bill of materials and vulnerability-tracing platform with Dependency-Track, Artifactory, Python, PostgreSQL, and Grafana. It covered 20,000+ component records across 40 product groups and reduced vulnerability tracing and inventory reconciliation from days to about an hour.</li>
-                      <li>Designed, deployed, and operated HashiCorp Vault for three years, serving 150+ engineers at 99.95% availability. Automated configuration, migrations, readiness checks, backups, and recovery validation with Ansible.</li>
-                      <li>Rolled out SonarQube static analysis and shared quality gates across 300+ repositories, reducing late-stage critical defects by about 40%. Built coverage audits, blocker reporting, and Grafana dashboards.</li>
-                    </ul>
-                    <details class="career-details">
-                      <summary>More from Nokia</summary>
-                      <ul>
-                        <li>Diagnosed Linux and network failures across systemd, Nginx, DNS, TLS, LDAP, and NFS. Used strace, perf, ss, tcpdump, dig, and /proc to restore services and turn recurring failures into proactive health checks.</li>
-                        <li>Built Jenkins monitoring that linked build failures to branch and infrastructure changes, published health metrics through Artifactory and Grafana, and notified developers of persistent failures. Median alert-to-repair time fell to about two hours.</li>
-                        <li>Built a resumable Python pipeline for open-source evaluation. Processed 20,719 repository records and completed 1,356 OSSF Scorecard scans using rate-limit handling and JSONL checkpoints.</li>
-                        <li>Moved SonarQube checks from Jenkins Groovy into reusable Make and Python tooling. Enabled local scanning across 300+ repositories and reduced developer feedback time from one to two hours to under five minutes.</li>
-                        <li>Led the rollout of automated GPG signing for RPM releases using shared Gradle tooling and Chef. Eliminated unsigned release artifacts and reduced manual release verification effort by 80%.</li>
-                        <li>Built a vulnerability management and container security workflow with SonarQube, Grype, CIS Benchmarks, and Jenkins. Aggregating findings by project cut duplicate security tickets by 85% and weekly triage effort by 50%.</li>
-                        <li>Automated Ansible Vault credential rotation in Jenkins with dry-run safeguards and handoff documentation, reducing rekeying effort by about 90%.</li>
-                        <li>Migrated branch approvals to GitLab server hooks, audited the release-gating workflow, and handed it off to the receiving team. Improved Jenkins stability by caching scan plugins and removing circular build dependencies.</li>
-                      </ul>
-                    </details>
-                  </div>
-                </li>
-                <li class="career-entry">
-                  <p class="career-date">Jan 2023 to Aug 2025</p>
-                  <div class="career-role">
-                    <header><h3>Envyro</h3><p>Co-founder, Engineering</p></header>
-                    <ul>
-                      <li>Led delivery of 50+ AI agent, voice, automation, and systems integration projects for 30+ clients, from architecture and technical strategy through production support.</li>
-                      <li>Delivered 20+ TypeScript and Node.js integrations and enterprise AI agent implementations using Botpress. Built authentication, API communication, retry handling, telemetry, schema validation, and automated tests, reducing client-specific coding and implementation effort by 90%.</li>
-                      <li>Designed AWS SaaS architectures and built asynchronous workflows with queues, dead-letter queues, and containerized workers. Added observability, backups, deployment validation, and rollback to production delivery.</li>
-                    </ul>
-                  </div>
-                </li>
-                <li class="career-entry">
-                  <p class="career-date">May 2021 to Jan 2022</p>
-                  <div class="career-role">
-                    <header><h3>General Dynamics Mission Systems</h3><p>DevOps Engineer</p></header>
-                    <ul>
-                      <li>Built containerized build and test infrastructure for 100+ products using GitLab CI/CD, Ansible, Python, Bash, and PowerShell. Reduced build failures by 35% and deployment time by 40%.</li>
-                      <li>Built a fault-tolerant IBM Rational Team Concert integration that synchronized 70,000+ work items across production instances. Added checkpoints, retries, validation, and recovery, saving about 200 hours of manual work per program increment.</li>
-                    </ul>
-                  </div>
-                </li>
-                <li class="career-entry">
-                  <p class="career-date">Sep 2020 to May 2021</p>
-                  <div class="career-role">
-                    <header><h3>Royal Bank of Canada</h3><p>Software Engineer</p></header>
-                    <ul>
-                      <li>Built a geospatial forecasting platform with Python and Apache Spark. Trained models to generate five-year revenue forecasts by location.</li>
-                      <li>Deployed the platform on AWS with EC2, S3, Elastic Load Balancing, and CloudFront. Served predictions through REST APIs to an interactive heat map of Canada.</li>
-                    </ul>
-                  </div>
-                </li>
-                <li class="career-entry">
-                  <p class="career-date">May 2020 to Sep 2020</p>
-                  <div class="career-role">
-                    <header><h3>General Dynamics Mission Systems</h3><p>Software Engineer Intern</p></header>
-                    <ul>
-                      <li>Built a real-time Python dashboard for Jira and Jenkins that saved more than two hours of daily review.</li>
-                      <li>Automated Robot Framework reporting, cutting test triage time by 50%, and expanded unit-test coverage on an imaging system by 30%.</li>
-                    </ul>
-                  </div>
-                </li>
-                <li class="career-entry">
-                  <p class="career-date">May 2019 to Sep 2019</p>
-                  <div class="career-role">
-                    <header><h3>London Hydro</h3><p>Software Engineer Intern</p></header>
-                    <ul>
-                      <li>Owned Jenkins CI/CD for APIs and websites hosted on Google Cloud, reducing release time by 75%.</li>
-                      <li>Built an authenticated Twilio virtual assistant that handled 10,000+ monthly requests across multiple channels and deflected 40% of routine customer inquiries.</li>
-                    </ul>
-                  </div>
-                </li>
-              </ol>
-            </div>
-          </section>
-
-          <section class="profile-section skills" id="skills" aria-labelledby="skills-title">
-            <div class="wrap section-space">
-              <div class="section-head"><h2 id="skills-title">Tools and languages</h2></div>
-              <div class="skills-search" data-skill-controls hidden>
-                <label for="skill-query">Find a skill</label>
-                <input id="skill-query" type="search" data-skill-search placeholder="Try Python, Vault, or AWS" autocomplete="off">
-                <p role="status" data-skill-count></p>
-              </div>
-              <dl class="skills-grid">
-                <div>
-                  <dt>Programming and scripting languages</dt>
-                  <dd><ul class="skill-list">
-                    <li>Python</li><li>Bash</li><li>TypeScript</li><li>JavaScript</li><li>Go</li><li>Java</li><li>C#</li><li>Groovy</li><li>SQL</li><li>T-SQL</li><li>C++</li><li>PowerShell</li>
-                  </ul></dd>
-                </div>
-                <div>
-                  <dt>Application development and integrations</dt>
-                  <dd><ul class="skill-list">
-                    <li>Node.js</li><li>LyricsGenius</li><li>React</li><li>Vite</li><li>Express</li><li>JavaFX</li><li>Android SDK</li><li>REST APIs</li><li>GitHub API</li><li>Webhooks</li><li>Schema validation</li><li>Botpress</li><li>Twilio</li><li>IBM Rational Team Concert (RTC)</li><li>Jira</li><li>Microsoft Teams</li><li>SharePoint</li><li>Confluence</li><li>Voice AI</li><li>Interactive voice response</li>
-                  </ul></dd>
-                </div>
-                <div>
-                  <dt>Systems and networking</dt>
-                  <dd><ul class="skill-list">
-                    <li>Linux and Red Hat Enterprise Linux</li><li>systemd</li><li>Nginx</li><li>TCP/IP</li><li>HTTP/HTTPS</li><li>DNS</li><li>TLS</li><li>SSH</li><li>NFS</li><li>LDAP</li><li>strace</li><li>perf</li><li>tcpdump</li><li>ss</li><li>dig</li><li>/proc</li><li>Server administration</li>
-                  </ul></dd>
-                </div>
-                <div>
-                  <dt>AWS</dt>
-                  <dd><ul class="skill-list">
-                    <li>EC2</li><li>EKS</li><li>Lambda</li><li>API Gateway</li><li>S3</li><li>DynamoDB</li><li>SQS</li><li>Elastic Load Balancing (including ALB)</li><li>CloudFront</li><li>CloudFormation</li><li>Route 53</li><li>AWS WAF</li>
-                  </ul></dd>
-                </div>
-                <div>
-                  <dt>Cloud, containers, and infrastructure</dt>
-                  <dd><ul class="skill-list">
-                    <li>Google Cloud (GCP)</li><li>Kubernetes</li><li>Docker</li><li>Podman</li><li>Terraform</li><li>Ansible</li><li>Chef</li><li>OpenStack</li><li>VMware vSphere</li><li>Vagrant</li><li>Infrastructure as code</li><li>Configuration management</li>
-                  </ul></dd>
-                </div>
-                <div>
-                  <dt>CI/CD, testing, and release engineering</dt>
-                  <dd><ul class="skill-list">
-                    <li>Jenkins</li><li>GitLab CI/CD</li><li>GitLab server hooks</li><li>Git</li><li>Make</li><li>JFrog Artifactory</li><li>Robot Framework</li><li>Gradle</li><li>RPM packaging</li><li>Build governance</li><li>Shared pipeline libraries</li><li>Branch cutting</li><li>Multi-branch release coordination</li><li>Cross-repository delivery</li><li>Code-freeze governance</li><li>Quality gates</li><li>Deployment validation and rollback</li><li>Unit testing</li>
-                  </ul></dd>
-                </div>
-                <div>
-                  <dt>Data and distributed systems</dt>
-                  <dd><ul class="skill-list">
-                    <li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Weaviate</li><li>Apache Spark</li><li>JSONL</li><li>Machine learning</li><li>Geospatial analytics</li><li>Caching</li><li>Queues and dead-letter queues</li><li>Replication</li><li>Sharding</li><li>Idempotency</li><li>Service discovery</li><li>Checkpointing</li><li>Retry strategies</li><li>Fault tolerance and failure recovery</li><li>Rate-limit-aware batch processing</li><li>Resumable automation</li>
-                  </ul></dd>
-                </div>
-                <div>
-                  <dt>Reliability and operations</dt>
-                  <dd><ul class="skill-list">
-                    <li>Prometheus</li><li>Grafana</li><li>Telemetry</li><li>Service-level indicators and objectives (SLIs and SLOs)</li><li>On-call operations</li><li>Incident response and triage</li><li>Root-cause analysis</li><li>Capacity planning</li><li>Autoscaling</li><li>Performance profiling</li><li>Load testing</li><li>Failure injection</li><li>Operational runbooks</li><li>Developer support and technical handoffs</li>
-                  </ul></dd>
-                </div>
-                <div>
-                  <dt>Security and software supply chain</dt>
-                  <dd><ul class="skill-list">
-                    <li>HashiCorp Vault</li><li>Ansible Vault</li><li>Vaultwarden</li><li>Raft storage</li><li>GPG</li><li>SonarQube</li><li>Dependency-Track</li><li>Grype</li><li>OSSF Scorecard</li><li>Microsoft Defender for Endpoint</li><li>CIS Benchmarks</li><li>OWASP Top 10</li><li>Secrets management</li><li>Credential rotation</li><li>Static application security testing (SAST)</li><li>Software bills of materials (SBOMs)</li><li>CycloneDX</li><li>CVE provenance analysis</li><li>Vulnerability management</li><li>Container security</li><li>Artifact signing</li><li>Software supply-chain security</li>
-                  </ul></dd>
-                </div>
-              </dl>
-            </div>
-          </section>
-
-          <section class="wrap profile-section section-space" id="education" aria-labelledby="education-title">
-            <div class="section-head"><h2 id="education-title">Education and certifications</h2></div>
-            <ul class="profile-records">
-              <li class="profile-record"><h3>Bachelor of Engineering Science in Software Engineering</h3><p>Western University, 2017 to 2021</p></li>
-              <li class="profile-record"><h3>Western Scholarship of Excellence</h3><p>Western University, Sep 2017</p></li>
-              <li class="profile-record"><h3>AWS Certified Solutions Architect – Associate</h3><p>Amazon Web Services, earned Nov 2023</p></li>
-              <li class="profile-record"><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services, earned Nov 2023</p></li>
-              <li class="profile-record"><h3>Kubernetes and Cloud Native Associate</h3><p>Linux Foundation and CNCF, earned Jun 2026</p></li>
-            </ul>
-            <div class="profile-languages">
-              <h3>Spoken languages</h3>
-              <dl class="language-records">
-                <div><dt>English</dt><dd>Native or bilingual</dd></div>
-                <div><dt>Serbian</dt><dd>Native or bilingual</dd></div>
-                <div><dt>Macedonian</dt><dd>Native or bilingual</dd></div>
-                <div><dt>French</dt><dd>Limited working proficiency</dd></div>
-              </dl>
-            </div>
-          </section>
-          <section class="about" id="about" aria-labelledby="about-title">
-            <div class="wrap about-inner section-space">
-              <div class="section-head"><h2 id="about-title">About</h2></div>
-              <div class="about-content">
-                <p>I’m a software and DevOps engineer focused on infrastructure and delivery tooling. I’ve built CI/CD platforms, software supply-chain systems, and production integrations for teams shipping software at scale.</p>
-                <p>I run Unemployed Code, where I teach data structures and algorithms through written lessons and interactive examples.</p>
-                <div class="actions">
-                  <a class="button button-primary" href="https://www.linkedin.com/in/milosarsik14/">LinkedIn</a>
-                  <a class="button button-outline" href="https://github.com/milosarsik">GitHub</a>
-                  <a class="button button-outline" href="https://unemployed-code.vercel.app/">Unemployed Code</a>
-                </div>
-                <ul class="profile-links" aria-label="Public work">
-                  <li><a href="https://www.botpress.com/experts/myol">MYOL partner profile</a><span>Botpress lists me as Managing Director.</span></li>
-                  <li><a href="https://botpress.com/en/blog/ai-lead-generation">Envyro and Botpress</a><span>Envyro’s work on AI lead qualification and automation.</span></li>
-                  <li><a href="https://github.com/milosarsik/algorithms">Algorithms</a><span>Python data structures and problem-solving notes.</span></li>
-                  <li><a href="https://github.com/milosarsik/Sketchpad">Sketchpad</a><span>Desktop drawing application built with JavaFX.</span></li>
-                  <li><a href="https://github.com/milosarsik/Late-Sleeper">Late Sleeper</a><span>Android sleep tracking and journaling in Java.</span></li>
+            </li>
+            <li class="career-entry">
+              <p class="career-date">Jan 2023 to Aug 2025</p>
+              <div class="career-role">
+                <header><h3>Envyro</h3><p>Co-founder, Engineering</p></header>
+                <ul>
+                  <li>Led delivery of 50+ AI agent, voice, automation, and systems integration projects for 30+ clients, from architecture and technical strategy through production support.</li>
+                  <li>Delivered 20+ TypeScript and Node.js integrations and enterprise AI agent implementations using Botpress. Built authentication, API communication, retry handling, telemetry, schema validation, and automated tests, reducing client-specific coding and implementation effort by 90%.</li>
+                  <li>Designed AWS SaaS architectures and built asynchronous workflows with queues, dead-letter queues, and containerized workers. Added observability, backups, deployment validation, and rollback to production delivery.</li>
                 </ul>
               </div>
-            </div>
-          </section>
+            </li>
+            <li class="career-entry">
+              <p class="career-date">May 2021 to Jan 2022</p>
+              <div class="career-role">
+                <header><h3>General Dynamics Mission Systems</h3><p>DevOps Engineer</p></header>
+                <ul>
+                  <li>Built containerized build and test infrastructure for 100+ products using GitLab CI/CD, Ansible, Python, Bash, and PowerShell. Reduced build failures by 35% and deployment time by 40%.</li>
+                  <li>Built a fault-tolerant IBM Rational Team Concert integration that synchronized 70,000+ work items across production instances. Added checkpoints, retries, validation, and recovery, saving about 200 hours of manual work per program increment.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="career-entry">
+              <p class="career-date">Sep 2020 to May 2021</p>
+              <div class="career-role">
+                <header><h3>Royal Bank of Canada</h3><p>Software Engineer</p></header>
+                <ul>
+                  <li>Built a geospatial forecasting platform with Python and Apache Spark. Trained models to generate five-year revenue forecasts by location.</li>
+                  <li>Deployed the platform on AWS with EC2, S3, Elastic Load Balancing, and CloudFront. Served predictions through REST APIs to an interactive heat map of Canada.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="career-entry">
+              <p class="career-date">May 2020 to Sep 2020</p>
+              <div class="career-role">
+                <header><h3>General Dynamics Mission Systems</h3><p>Software Engineer Intern</p></header>
+                <ul>
+                  <li>Built a real-time Python dashboard for Jira and Jenkins that saved more than two hours of daily review.</li>
+                  <li>Automated Robot Framework reporting, cutting test triage time by 50%, and expanded unit-test coverage on an imaging system by 30%.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="career-entry">
+              <p class="career-date">May 2019 to Sep 2019</p>
+              <div class="career-role">
+                <header><h3>London Hydro</h3><p>Software Engineer Intern</p></header>
+                <ul>
+                  <li>Owned Jenkins CI/CD for APIs and websites hosted on Google Cloud, reducing release time by 75%.</li>
+                  <li>Built an authenticated Twilio virtual assistant that handled 10,000+ monthly requests across multiple channels and deflected 40% of routine customer inquiries.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
         </div>
-      </div>
+      </section>
+
+      <section class="profile-section skills" id="skills" aria-labelledby="skills-title">
+        <div class="wrap section-space">
+          <div class="section-head"><h2 id="skills-title">Tools and languages</h2></div>
+          <div class="skills-search" data-skill-controls hidden>
+            <label for="skill-query">Find a skill</label>
+            <input id="skill-query" type="search" data-skill-search placeholder="Try Python, Vault, or AWS" autocomplete="off">
+            <p role="status" data-skill-count></p>
+          </div>
+          <dl class="skills-grid">
+            <div>
+              <dt>Programming and scripting languages</dt>
+              <dd><ul class="skill-list">
+                <li>Python</li><li>Bash</li><li>TypeScript</li><li>JavaScript</li><li>Go</li><li>Java</li><li>C#</li><li>Groovy</li><li>SQL</li><li>T-SQL</li><li>C++</li><li>PowerShell</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>Application development and integrations</dt>
+              <dd><ul class="skill-list">
+                <li>Node.js</li><li>LyricsGenius</li><li>React</li><li>Vite</li><li>Express</li><li>JavaFX</li><li>Android SDK</li><li>REST APIs</li><li>GitHub API</li><li>Webhooks</li><li>Schema validation</li><li>Botpress</li><li>Twilio</li><li>IBM Rational Team Concert (RTC)</li><li>Jira</li><li>Microsoft Teams</li><li>SharePoint</li><li>Confluence</li><li>Voice AI</li><li>Interactive voice response</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>Systems and networking</dt>
+              <dd><ul class="skill-list">
+                <li>Linux and Red Hat Enterprise Linux</li><li>systemd</li><li>Nginx</li><li>TCP/IP</li><li>HTTP/HTTPS</li><li>DNS</li><li>TLS</li><li>SSH</li><li>NFS</li><li>LDAP</li><li>strace</li><li>perf</li><li>tcpdump</li><li>ss</li><li>dig</li><li>/proc</li><li>Server administration</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>AWS</dt>
+              <dd><ul class="skill-list">
+                <li>EC2</li><li>EKS</li><li>Lambda</li><li>API Gateway</li><li>S3</li><li>DynamoDB</li><li>SQS</li><li>Elastic Load Balancing (including ALB)</li><li>CloudFront</li><li>CloudFormation</li><li>Route 53</li><li>AWS WAF</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>Cloud, containers, and infrastructure</dt>
+              <dd><ul class="skill-list">
+                <li>Google Cloud (GCP)</li><li>Kubernetes</li><li>Docker</li><li>Podman</li><li>Terraform</li><li>Ansible</li><li>Chef</li><li>OpenStack</li><li>VMware vSphere</li><li>Vagrant</li><li>Infrastructure as code</li><li>Configuration management</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>CI/CD, testing, and release engineering</dt>
+              <dd><ul class="skill-list">
+                <li>Jenkins</li><li>GitLab CI/CD</li><li>GitLab server hooks</li><li>Git</li><li>Make</li><li>JFrog Artifactory</li><li>Robot Framework</li><li>Gradle</li><li>RPM packaging</li><li>Build governance</li><li>Shared pipeline libraries</li><li>Branch cutting</li><li>Multi-branch release coordination</li><li>Cross-repository delivery</li><li>Code-freeze governance</li><li>Quality gates</li><li>Deployment validation and rollback</li><li>Unit testing</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>Data and distributed systems</dt>
+              <dd><ul class="skill-list">
+                <li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Weaviate</li><li>Apache Spark</li><li>JSONL</li><li>Machine learning</li><li>Geospatial analytics</li><li>Caching</li><li>Queues and dead-letter queues</li><li>Replication</li><li>Sharding</li><li>Idempotency</li><li>Service discovery</li><li>Checkpointing</li><li>Retry strategies</li><li>Fault tolerance and failure recovery</li><li>Rate-limit-aware batch processing</li><li>Resumable automation</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>Reliability and operations</dt>
+              <dd><ul class="skill-list">
+                <li>Prometheus</li><li>Grafana</li><li>Telemetry</li><li>Service-level indicators and objectives (SLIs and SLOs)</li><li>On-call operations</li><li>Incident response and triage</li><li>Root-cause analysis</li><li>Capacity planning</li><li>Autoscaling</li><li>Performance profiling</li><li>Load testing</li><li>Failure injection</li><li>Operational runbooks</li><li>Developer support and technical handoffs</li>
+              </ul></dd>
+            </div>
+            <div>
+              <dt>Security and software supply chain</dt>
+              <dd><ul class="skill-list">
+                <li>HashiCorp Vault</li><li>Ansible Vault</li><li>Vaultwarden</li><li>Raft storage</li><li>GPG</li><li>SonarQube</li><li>Dependency-Track</li><li>Grype</li><li>OSSF Scorecard</li><li>Microsoft Defender for Endpoint</li><li>CIS Benchmarks</li><li>OWASP Top 10</li><li>Secrets management</li><li>Credential rotation</li><li>Static application security testing (SAST)</li><li>Software bills of materials (SBOMs)</li><li>CycloneDX</li><li>CVE provenance analysis</li><li>Vulnerability management</li><li>Container security</li><li>Artifact signing</li><li>Software supply-chain security</li>
+              </ul></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="wrap profile-section section-space" id="education" aria-labelledby="education-title">
+        <div class="section-head"><h2 id="education-title">Education and certifications</h2></div>
+        <ul class="profile-records">
+          <li class="profile-record"><h3>Bachelor of Engineering Science in Software Engineering</h3><p>Western University, 2017 to 2021</p></li>
+          <li class="profile-record"><h3>Western Scholarship of Excellence</h3><p>Western University, Sep 2017</p></li>
+          <li class="profile-record"><h3>AWS Certified Solutions Architect – Associate</h3><p>Amazon Web Services, earned Nov 2023</p></li>
+          <li class="profile-record"><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services, earned Nov 2023</p></li>
+          <li class="profile-record"><h3>Kubernetes and Cloud Native Associate</h3><p>Linux Foundation and CNCF, earned Jun 2026</p></li>
+        </ul>
+        <div class="profile-languages">
+          <h3>Spoken languages</h3>
+          <dl class="language-records">
+            <div><dt>English</dt><dd>Native or bilingual</dd></div>
+            <div><dt>Serbian</dt><dd>Native or bilingual</dd></div>
+            <div><dt>Macedonian</dt><dd>Native or bilingual</dd></div>
+            <div><dt>French</dt><dd>Limited working proficiency</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="wrap about-inner section-space">
+          <div class="section-head"><h2 id="about-title">About</h2></div>
+          <div class="about-content">
+            <p>I’m a software and DevOps engineer focused on infrastructure and delivery tooling. I’ve built CI/CD platforms, software supply-chain systems, and production integrations for teams shipping software at scale.</p>
+            <p>I run Unemployed Code, where I teach data structures and algorithms through written lessons and interactive examples.</p>
+            <div class="actions">
+              <a class="button button-primary" href="https://www.linkedin.com/in/milosarsik14/">LinkedIn</a>
+              <a class="button button-outline" href="https://github.com/milosarsik">GitHub</a>
+              <a class="button button-outline" href="https://unemployed-code.vercel.app/">Unemployed Code</a>
+            </div>
+            <ul class="profile-links" aria-label="Public work">
+              <li><a href="https://www.botpress.com/experts/myol">MYOL partner profile</a><span>Botpress lists me as Managing Director.</span></li>
+              <li><a href="https://botpress.com/en/blog/ai-lead-generation">Envyro and Botpress</a><span>Envyro’s work on AI lead qualification and automation.</span></li>
+              <li><a href="https://github.com/milosarsik/algorithms">Algorithms</a><span>Python data structures and problem-solving notes.</span></li>
+              <li><a href="https://github.com/milosarsik/Sketchpad">Sketchpad</a><span>Desktop drawing application built with JavaFX.</span></li>
+              <li><a href="https://github.com/milosarsik/Late-Sleeper">Late Sleeper</a><span>Android sleep tracking and journaling in Java.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
   <footer class="site-footer">

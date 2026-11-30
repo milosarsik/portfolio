@@ -48,10 +48,6 @@
       current?.setAttribute('data-active', '');
       activeRow = current;
     }
-
-    if (current && !reducedMotion.matches && !current.hasAttribute('data-entered')) {
-      current.setAttribute('data-entered', '');
-    }
   }
 
   function updateNavigation(readingLine) {
