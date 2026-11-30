@@ -2,7 +2,7 @@
   const demo = document.querySelector("[data-algorithm-demo]");
   if (!demo) return;
 
-  const values = [3, 8, 12, 18, 24, 27, 31, 42];
+  const values = [4, 8, 15, 16, 23, 42];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const interval = 950;
 
@@ -43,7 +43,7 @@
     actions.append(button);
   }
 
-  let selected = 31;
+  let selected = 16;
   let first;
   let last;
   let midpoint;
