@@ -29,13 +29,26 @@ function makeParticles() {
   });
 }
 
+function makeHeroParticles() {
+  const random = randomSequence(0x43415343);
+  return Array.from({ length: 490 }, () => ({
+    along: random(),
+    depth: random() + random() - 1,
+    phase: random() * Math.PI * 2,
+    radius: .36 + random() ** 1.55 * 1.65,
+    shade: Math.floor(random() * particleShades.length),
+  }));
+}
+
 function mount(canvas) {
   const context = canvas.getContext('2d', { alpha: true });
   if (!context) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const intro = document.querySelector('[data-logo-intro]');
+  const hero = document.querySelector('[data-particle-hero]');
   const points = makeParticles();
+  const heroPoints = makeHeroParticles();
   let width = 0;
   let height = 0;
   let measured = false;
@@ -68,7 +81,25 @@ function mount(canvas) {
     context.fill();
   }
 
-  function draw() {
+  function drawHero(bounds) {
+    const compact = width < 848;
+    const count = compact ? 220 : heroPoints.length;
+    const wave = time * .36;
+    for (let index = 0; index < count; index += 1) {
+      const { along, depth, phase, radius, shade } = heroPoints[index];
+      const x = width * ((compact ? .54 : .5) + along * .49) + Math.sin(wave + phase) * 8;
+      const curve = Math.sin(along * (Math.PI * 2) + wave) * .15;
+      const y = bounds.top + bounds.height * (.73 - along * .43 + curve + depth * .31);
+      if (y < 0 || y > height) continue;
+
+      const taper = Math.sin(along * Math.PI) ** .65;
+      const opacity = taper * (compact ? .25 : .46) * (.71 + .29 * Math.sin(phase + time * .83));
+      if (shade === 3) mark(x, y, radius + .82, particleShades[2], opacity * .58);
+      mark(x, y, radius, particleShades[shade], opacity);
+    }
+  }
+
+  function draw(heroBounds) {
     const scale = Math.min(width * 1.5, height);
     const count = Math.min(points.length, Math.max(400, Math.round(width * height / 1110)));
     const poses = clusters.map((cluster, index) => {
@@ -128,6 +159,7 @@ function mount(canvas) {
         mark(x, y, radius, particleShades[point.shade], opacity * (point.shade === 2 ? 1.08 : .84));
       }
     }
+    if (heroBounds?.bottom > 0 && heroBounds.top < height) drawHero(heroBounds);
     context.globalAlpha = 1;
   }
 
@@ -138,14 +170,16 @@ function mount(canvas) {
     if (resized) resize();
     if (!width || !height) return;
 
+    const heroBounds = hero?.getBoundingClientRect();
     const elapsed = lastFrame === undefined ? 0 : now - lastFrame;
     if (resized || lastFrame === undefined || elapsed >= 30) {
       if (!reduced.matches) time += Math.min(.1, elapsed / 1000);
       lastFrame = now;
-      draw();
+      draw(heroBounds);
     }
 
-    if (!reduced.matches && now < activeUntil) requestedFrame = window.requestAnimationFrame(frame);
+    const heroInView = heroBounds?.bottom > Math.min(210, height * .32) && heroBounds.top < height * .6;
+    if (!reduced.matches && (now < activeUntil || heroInView)) requestedFrame = window.requestAnimationFrame(frame);
     else lastFrame = undefined;
   }
 

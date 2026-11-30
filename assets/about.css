@@ -16,8 +16,52 @@
   font-size: clamp(1.04rem, 1.65vw, 1.2rem);
 }
 
-.about-bio .actions {
+.about-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
   margin-top: 1.15rem;
+}
+
+.about-social-link {
+  display: grid;
+  width: 2.95rem;
+  height: 2.95rem;
+  place-items: center;
+  border: 1px solid var(--strong-rule);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--accent-ink);
+}
+
+.about-social-linkedin { --about-social-logo: url('integrations/linkedin.svg'); }
+.about-social-github { --about-social-logo: url('integrations/github.svg'); }
+
+.about-social-link > span {
+  width: 1.43rem;
+  height: 1.43rem;
+  background: var(--about-social-logo) center / contain no-repeat;
+}
+
+.about-social-link:is(:hover, :focus-visible) {
+  border-color: var(--cobalt);
+  background: var(--accent-surface);
+  color: var(--cobalt);
+}
+
+@supports (mask-image: url('integrations/github.svg')) or (-webkit-mask-image: url('integrations/github.svg')) {
+  .about-social-link > span {
+    -webkit-mask: var(--about-social-logo) center / contain no-repeat;
+    mask: var(--about-social-logo) center / contain no-repeat;
+    background: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  .about-social-link > span {
+    background-color: LinkText;
+    forced-color-adjust: none;
+  }
 }
 
 .about-channel {
@@ -130,6 +174,30 @@
 .about-oss-items p {
   margin: 0;
   color: var(--muted);
+}
+
+.about-integration {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: .52rem;
+}
+
+.about-integration > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.about-integration-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  padding: .22rem;
+  border: 1px solid var(--rule);
+  border-radius: .28rem;
+  background: var(--surface);
+  object-fit: contain;
 }
 
 .about-oss-evidence {

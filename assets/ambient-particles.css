@@ -18,12 +18,20 @@
 
 .portfolio:has(.ambient-particles[data-ambient-ready]) .hero::before {
   background:
+    radial-gradient(ellipse at 81% 55%, #a4c6ff59, transparent 39%),
     linear-gradient(125deg, transparent 65%, #eaf1ff65 65% 83%, #f2f7ff58 83%),
     repeating-linear-gradient(126deg, transparent 0 15rem, #12378f0a 15rem calc(15rem + 1px)),
     #ffffff1a;
 }
 
 @media (max-width: 42rem) {
+  .portfolio:has(.ambient-particles[data-ambient-ready]) .hero::before {
+    background:
+      radial-gradient(ellipse at 100% 46%, #a4c6ff49, transparent 51%),
+      repeating-linear-gradient(126deg, transparent 0 15rem, #12378f0a 15rem calc(15rem + 1px)),
+      #ffffff1a;
+  }
+
   .portfolio > .ambient-particles[data-ambient-ready] {
     background:
       radial-gradient(ellipse at 0% 32%, #c7dcff86, transparent 36%),

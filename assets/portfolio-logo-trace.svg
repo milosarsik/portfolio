@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 17 258 166" width="258" height="166">
+  <style>
+    .trace-line {
+      stroke-dasharray: 100 100;
+      stroke-dashoffset: 100;
+      animation: trace 7.5s cubic-bezier(.37, .07, .57, .97) infinite;
+    }
+    .trace-color {
+      opacity: 0;
+      animation: fade 7.5s ease infinite;
+    }
+    @keyframes trace {
+      0%, 5% { stroke-dashoffset: 100; }
+      48%, 100% { stroke-dashoffset: 0; }
+    }
+    @keyframes fade {
+      0%, 5%, 70%, 100% { opacity: 0; }
+      9%, 50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .trace-line, .trace-color { animation: none; }
+    }
+  </style>
+  <defs>
+    <path id="mark" fill-rule="evenodd" d="M155,85 177,85 177,25 153,25 109,89 65,25 42,25 42,130 64,130 64,61 109,130 165.919,130 142,175 166,175 189.5,130 236,130 259,175 284,175 225,64 201,64 177.081,109 122.606,109 155,59Z M213,85 225.267,109 200.467,109Z"/>
+    <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="180" y1="74" x2="206" y2="88">
+      <stop offset=".17" stop-color="#111112"/>
+      <stop offset=".93" stop-color="#062bcb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#1c4de3"/>
+      <stop offset="1" stop-color="#1263f3"/>
+    </linearGradient>
+    <mask id="trace" maskUnits="userSpaceOnUse" x="34" y="17" width="258" height="166">
+      <path class="trace-line" pathLength="100" d="M53 130V37l56 72 57-72v48-48l-57 82h74l30-46 60 103-32-57h-58l-30 57" fill="none" stroke="#fff" stroke-width="41" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <use href="#mark" fill="url(#base)"/>
+  <use class="trace-color" href="#mark" fill="url(#blue)" mask="url(#trace)"/>
+</svg>

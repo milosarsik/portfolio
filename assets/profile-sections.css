@@ -55,6 +55,18 @@
   gap: .72rem;
 }
 
+@media (min-width: 38.01rem) {
+  .skills-grid[data-packed] {
+    --skill-row-size: 3px;
+    grid-auto-rows: var(--skill-row-size);
+    row-gap: 0;
+  }
+
+  .skills-grid[data-packed] > .skill-category {
+    grid-row-end: span var(--skill-rows, 1);
+  }
+}
+
 .skill-category {
   overflow-wrap: anywhere;
   border: 1px solid var(--rule);
@@ -132,27 +144,28 @@
 .language-records {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .65rem;
-  margin: .85rem 0 0;
+  gap: .95rem clamp(.65rem, 1.8vw, 1.3rem);
+  margin: .95rem 0 0;
 }
 
 .language-records > div {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  column-gap: clamp(.52rem, 1.35vw, .85rem);
   min-width: 0;
-  padding: .85rem;
-  border: 1px solid var(--rule);
-  border-radius: .43rem;
-  background: var(--surface);
+  padding-block: .28rem;
 }
 
 .language-records dt {
-  margin-block-start: .7rem;
+  grid-column: 2;
+  align-self: end;
   font-weight: 800;
   line-height: 1.3;
 }
 
 .language-level {
+  grid-column: 2;
   margin: .23rem 0 0;
   color: var(--muted);
   font-size: .83rem;
@@ -161,21 +174,27 @@
 
 .language-flag {
   position: relative;
-  order: -1;
-  width: 100%;
-  aspect-ratio: 1.75;
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: clamp(3.55rem, 6.8vw, 5rem);
+  aspect-ratio: 1;
   margin: 0;
-  border-radius: .24rem;
-  background: radial-gradient(ellipse at center, #c4d1e9, #e2eaf8 72%);
+  overflow: hidden;
+  border: 1px solid #c0ccdf;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 24%, #fff 14%, #eef3fc 68%, #d3def1);
+  box-shadow: 0 .27rem .7rem #273f6720;
 }
 
 .language-flag img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 10%;
-  object-fit: contain;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  object-fit: fill;
 }
 
 .language-flag canvas {
@@ -202,5 +221,11 @@
 
   .skills-grid { grid-template-columns: minmax(0, 1fr); }
   .skill-category summary { min-height: auto; }
-  .language-records > div { padding: .63rem; }
+}
+
+@media (max-width: 29rem) {
+  .language-records > div { grid-template: auto auto auto / minmax(0, 1fr); }
+  .language-flag { grid-area: 1 / 1; margin-block-end: .45rem; }
+  .language-records dt { grid-area: 2 / 1; }
+  .language-level { grid-area: 3 / 1; }
 }

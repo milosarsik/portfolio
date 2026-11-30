@@ -102,20 +102,29 @@ async function makeEmblem(source, kind) {
   };
 }
 
-function drawEmblem(entry, spread, jiggle) {
+function drawEmblem(entry, spread, jiggle, hover, now) {
   const { context, artwork, kind, width, height } = entry;
   const fitWidth = Math.min(width * (kind === 'wordmark' ? .96 : .9),
     height * (kind === 'shield' ? .88 : .74) * artwork.aspect);
   const fitHeight = fitWidth / artwork.aspect;
   const dotScale = clamp(width / 185, .63, 1.12);
   const offset = spread * clamp(height / 116, .37, 1.1);
+  const strength = (hover?.strength ?? 0) * (1 - spread);
+  const pointerX = (hover?.x ?? .5) * width;
+  const pointerY = (hover?.y ?? .5) * height;
+  const fieldRadius = clamp(Math.min(width, height) * .76, 32, 105);
+  const radiusSquared = fieldRadius ** 2;
+  const waveX = strength ? Math.sin(now * .012) : 0;
+  const waveY = strength ? Math.cos(now * .015) : 0;
+  const driftX = strength * (1.9 * waveX + (pointerX / width - .5) * 3.5);
+  const driftY = strength * (1.15 * waveY + (pointerY / height - .5) * 2.75);
   context.clearRect(0, 0, width, height);
   const settled = artwork.underlay ? 1 - smooth(clamp(spread / .55, 0, 1)) : 0;
   if (settled > 0) {
     context.globalAlpha = settled * (kind === 'shield' ? .56 : .68);
     context.drawImage(artwork.underlay,
-      (width - fitWidth) * .5 + jiggle * .28,
-      (height - fitHeight) * .5 + jiggle * .4,
+      (width - fitWidth) * .5 + jiggle * .28 + driftX,
+      (height - fitHeight) * .5 + jiggle * .4 + driftY,
       fitWidth, fitHeight);
   }
   context.globalAlpha = .99 - spread * .46 - settled * .33;
@@ -124,8 +133,16 @@ function drawEmblem(entry, spread, jiggle) {
     context.fillStyle = color;
     context.beginPath();
     for (const { x, y, offsetX, offsetY, radius } of points) {
-      const px = width * .5 + x * fitWidth + offsetX * (offset + jiggle / 54);
-      const py = height * .5 + y * fitHeight + offsetY * (offset + jiggle / 40);
+      let px = width * .5 + x * fitWidth + offsetX * (offset + jiggle / 54);
+      let py = height * .5 + y * fitHeight + offsetY * (offset + jiggle / 40);
+      if (strength) {
+        const dx = px - pointerX;
+        const dy = py - pointerY;
+        const proximity = Math.max(0, 1 - (dx * dx + dy * dy) / radiusSquared);
+        const push = strength * proximity ** 2;
+        px += driftX + push * (dx * (.31 + waveX * .09) + offsetY * waveY * .055);
+        py += driftY + push * (dy * (.31 + waveY * .09) - offsetX * waveX * .055);
+      }
       const size = radius * dotScale;
       context.moveTo(px + size, py);
       context.arc(px, py, size, 0, Math.PI * 2);
@@ -134,6 +151,23 @@ function drawEmblem(entry, spread, jiggle) {
   }
 
   context.globalAlpha = 1;
+}
+
+function advanceHover(entry, now) {
+  const hover = entry.hover;
+  if (!hover) return null;
+
+  const elapsed = Math.max(1, now - hover.time);
+  const blend = 1 - Math.exp(-elapsed / 86);
+  hover.time = now;
+  hover.x += (hover.targetX - hover.x) * blend;
+  hover.y += (hover.targetY - hover.y) * blend;
+  hover.strength += (Number(hover.inside) - hover.strength) * blend;
+  if (!hover.inside && hover.strength < .014) {
+    entry.hover = null;
+    return null;
+  }
+  return hover;
 }
 
 function advanceBurst(entry, now) {
@@ -209,17 +243,19 @@ function mountCareerParticles(elements) {
       entry.arrival ??= now;
       const arrival = clamp((now - entry.arrival) / 700, 0, 1);
       const spread = entry.burst ? advanceBurst(entry, now) : .72 * (1 - smooth(arrival));
-      if (resized || spread !== entry.spread || jiggle !== entry.jiggle) {
-        drawEmblem(entry, spread, jiggle);
+      const hover = advanceHover(entry, now);
+      if (resized || spread !== entry.spread || jiggle !== entry.jiggle || hover || entry.hoverDrawn) {
+        drawEmblem(entry, spread, jiggle, hover, now);
         entry.spread = spread;
         entry.jiggle = jiggle;
+        entry.hoverDrawn = !!hover;
       }
 
       if (!entry.figure.hasAttribute('data-emblem-drawn')) {
         entry.figure.setAttribute('data-emblem-drawn', '');
         entry.button.hidden = false;
       }
-      stillMoving ||= arrival < 1 || !!entry.burst || (pulse < 1 && pulseStrength !== 0);
+      stillMoving ||= arrival < 1 || !!entry.burst || !!hover || (pulse < 1 && pulseStrength !== 0);
     }
 
     if (stillMoving) schedule();
@@ -242,6 +278,27 @@ function mountCareerParticles(elements) {
   }
 
   for (const entry of entries.values()) {
+    function hoverAt(event) {
+      if (event.pointerType === 'touch' || reducedMotion.matches || !entry.visible || !entry.artwork) return;
+      const bounds = entry.figure.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const x = clamp((event.clientX - bounds.left) / bounds.width, 0, 1);
+      const y = clamp((event.clientY - bounds.top) / bounds.height, 0, 1);
+      entry.hover ??= { x, y, strength: 0, time: performance.now() };
+      Object.assign(entry.hover, { targetX: x, targetY: y, inside: true });
+      schedule();
+    }
+
+    function endHover(event) {
+      if (event.pointerType === 'touch' || !entry.hover) return;
+      entry.hover.inside = false;
+      schedule();
+    }
+
+    entry.button.addEventListener('pointerenter', hoverAt, { passive: true });
+    entry.button.addEventListener('pointermove', hoverAt, { passive: true });
+    entry.button.addEventListener('pointerleave', endHover, { passive: true });
+    entry.button.addEventListener('pointercancel', endHover, { passive: true });
     entry.button.addEventListener('click', () => {
       if (reducedMotion.matches || !entry.artwork) return;
       entry.burst = { start: performance.now(), from: entry.spread };
@@ -255,9 +312,10 @@ function mountCareerParticles(elements) {
         const entry = entries.get(target);
         entry.visible = isIntersecting;
         if (isIntersecting) load(entry);
+        else entry.hover = null;
       }
       schedule();
-    }, { rootMargin: '45px 0px' });
+    });
     elements.forEach((element) => observer.observe(element));
   } else {
     entries.forEach((entry) => {
@@ -282,6 +340,7 @@ function mountCareerParticles(elements) {
         entry.button.hidden = true;
         entry.arrival = 0;
         entry.burst = null;
+        entry.hover = null;
         entry.redraw = true;
       } else if (entry.visible) {
         load(entry);
@@ -297,7 +356,12 @@ function mountCareerParticles(elements) {
     window.addEventListener('resize', () => elements.forEach(updateSize), { passive: true });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      entries.forEach((entry) => { entry.hover = null; });
+    }
+    schedule();
+  });
   reducedMotion.addEventListener('change', updateMotion);
   intro?.addEventListener('close', schedule);
 }

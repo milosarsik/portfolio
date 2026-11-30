@@ -107,6 +107,15 @@
     });
   }
 
+  function initializeBrandTrace() {
+    const image = document.querySelector('[data-brand-trace-src]');
+    if (!image) return;
+    const intro = document.querySelector('[data-logo-intro]');
+    const start = () => { image.src = image.dataset.brandTraceSrc; };
+    if (intro?.open) intro.addEventListener('close', start, { once: true });
+    else start();
+  }
+
   function updateNavigation(readingLine) {
     let currentSection = null;
     let closestTop = -Infinity;
@@ -138,6 +147,54 @@
       updateTimeline(readingLine);
       updateNavigation(readingLine);
     });
+  }
+
+  function packSkillCards(grid, cards) {
+    if (!('ResizeObserver' in window)) return;
+    const moving = new WeakMap();
+    let layoutFrame = 0;
+    let initialized = false;
+
+    function layout() {
+      layoutFrame = 0;
+      const style = getComputedStyle(grid);
+      const rowSize = Number.parseFloat(style.getPropertyValue('--skill-row-size'));
+      if (!rowSize) return;
+
+      const gap = Number.parseFloat(style.columnGap);
+      const shown = cards.filter((card) => !card.hidden).map((card) => {
+        const before = card.getBoundingClientRect();
+        const rows = String(Math.ceil((before.height + gap) / rowSize));
+        return { card, before, rows };
+      });
+      if (!shown.some(({ card, rows }) => rows !== card.style.getPropertyValue('--skill-rows'))) return;
+
+      for (const { card, rows } of shown) {
+        moving.get(card)?.cancel();
+        card.style.setProperty('--skill-rows', rows);
+      }
+      if (initialized && !reducedMotion.matches) {
+        for (const { card, before } of shown) {
+          const after = card.getBoundingClientRect();
+          const x = before.left - after.left;
+          const y = before.top - after.top;
+          if (Math.abs(x) + Math.abs(y) < 1 || typeof card.animate !== 'function') continue;
+          moving.set(card, card.animate([
+            { transform: `translate(${x}px, ${y}px)` },
+            { transform: 'translate(0, 0)' },
+          ], { duration: 210, easing: 'cubic-bezier(.2,.72,.3,1)' }));
+        }
+      }
+      initialized = true;
+    }
+
+    grid.dataset.packed = '';
+    layout();
+    const observer = new ResizeObserver(() => {
+      if (!layoutFrame) layoutFrame = window.requestAnimationFrame(layout);
+    });
+    observer.observe(grid);
+    cards.forEach((card) => observer.observe(card));
   }
 
   function initializeSkillSearch() {
@@ -210,9 +267,11 @@
     });
     controls.hidden = false;
     filter();
+    packSkillCards(document.getElementById('skill-categories'), groups.map(({ group }) => group));
   }
 
   initializeSkillSearch();
+  initializeBrandTrace();
   initializeCareerFilters();
   initializeDirectory();
 
