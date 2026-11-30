@@ -13,12 +13,14 @@
   <link rel="stylesheet" href="./assets/career-particles.css?v=profile-refinement">
   <link rel="stylesheet" href="./assets/profile-sections.css">
   <link rel="stylesheet" href="./assets/about.css">
+  <link rel="stylesheet" href="./assets/envyro-ticker.css">
   <script defer src="./assets/logo-intro.js?v=profile-refinement"></script>
   <script defer src="./assets/profile.js?v=profile-refinement"></script>
   <script type="module" src="./assets/hero-particles.js"></script>
   <script type="module" src="./assets/ambient-particles.js?v=profile-refinement"></script>
   <script type="module" src="./assets/career-particles.js?v=profile-refinement"></script>
   <script type="module" src="./assets/flag-particles.js"></script>
+  <script defer src="./assets/envyro-ticker.js"></script>
 </head>
 <body class="portfolio" id="top">
   <canvas class="ambient-particles" data-ambient-particles aria-hidden="true"></canvas>
@@ -121,7 +123,7 @@
                 </details>
               </div>
             </li>
-            <li class="career-entry" data-role-track="founder">
+            <li class="career-entry" id="envyro" data-role-track="founder">
               <p class="career-date">Jan 2023 to Aug 2025</p>
               <div class="career-role">
                 <header><h3>Envyro</h3><p>Co-founder, Engineering</p></header>
@@ -135,6 +137,44 @@
                   <li>Delivered 20+ TypeScript and Node.js integrations and enterprise AI agent implementations using Botpress. Built authentication, API communication, retry handling, telemetry, schema validation, and automated tests, reducing client-specific coding and implementation effort by 90%.</li>
                   <li>Designed AWS SaaS architectures and built asynchronous workflows with queues, dead-letter queues, and containerized workers. Added observability, backups, deployment validation, and rollback to production delivery.</li>
                 </ul>
+                <section class="envyro-ticker" data-envyro-ticker aria-labelledby="envyro-ticker-title">
+                  <div class="envyro-ticker-heading">
+                    <h4 id="envyro-ticker-title">Selected Envyro clients and partners</h4>
+                    <div class="envyro-ticker-actions">
+                      <a href="https://www.envyro.io/case-studies/">Envyro case studies</a>
+                      <button type="button" data-ticker-toggle aria-controls="envyro-ticker-viewport" aria-label="Pause client ticker" hidden>Pause</button>
+                    </div>
+                  </div>
+                  <div class="envyro-ticker-viewport" id="envyro-ticker-viewport" data-ticker-viewport tabindex="0" role="region" aria-label="Envyro client and partner names">
+                    <div class="envyro-ticker-track" data-ticker-track>
+                      <ul class="envyro-ticker-list" role="list">
+                        <li>Durham County</li>
+                        <li>Office Interiors</li>
+                        <li>Nexsyis</li>
+                        <li>Botpress <small>Platform partner</small></li>
+                        <li>sanoLiving</li>
+                        <li>Yohanan Law</li>
+                        <li>Modern Luma</li>
+                        <li>Spacelist</li>
+                        <li>Wildcat Lending</li>
+                        <li>Furniture Fair</li>
+                        <li>Accumine Technologies</li>
+                        <li>Veris Residential</li>
+                        <li>ThriftBooks</li>
+                        <li>Perfectly Content</li>
+                        <li>Cyncly</li>
+                        <li>Series</li>
+                        <li>Specialized Insurance Services</li>
+                        <li>Near Now</li>
+                        <li>Pragmatic Solutions</li>
+                        <li>YTHH</li>
+                        <li>Valgorithm</li>
+                        <li>HRTU</li>
+                        <li>Thrivvy</li>
+                      </ul>
+                    </div>
+                  </div>
+                </section>
               </div>
             </li>
             <li class="career-entry" data-role-track="engineering">

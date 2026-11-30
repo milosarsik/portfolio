@@ -1,0 +1,117 @@
+.envyro-ticker {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-block-start: clamp(1rem, 2.6vw, 1.45rem);
+  padding-block-start: .7rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.envyro-ticker-heading,
+.envyro-ticker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.envyro-ticker-heading {
+  justify-content: space-between;
+  gap: .15rem .9rem;
+  margin-block-end: .35rem;
+}
+
+.envyro-ticker-heading h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(.95rem, 1.8vw, 1.05rem);
+  font-weight: 770;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+
+.envyro-ticker-actions {
+  gap: .05rem .6rem;
+}
+
+.envyro-ticker-actions :is(a, button) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--accent-ink);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.envyro-ticker-actions button {
+  min-width: 4.2rem;
+  justify-content: center;
+  padding: .15rem .55rem;
+  border: 1px solid var(--rule);
+  border-radius: .22rem;
+  background: var(--surface);
+}
+
+.envyro-ticker-actions button:hover {
+  border-color: var(--cobalt);
+  background: var(--accent-surface);
+}
+
+.envyro-ticker-viewport {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--rule);
+  border-radius: .22rem;
+  background: linear-gradient(100deg, #f8faff, #eff4fd 55%, #f8faff);
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #8e9fb9 #f0f4fc;
+}
+
+.envyro-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: .58rem;
+  padding: .58rem .67rem;
+}
+
+.envyro-ticker .envyro-ticker-list {
+  display: flex;
+  flex: 0 0 auto;
+  max-width: none;
+  gap: .58rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.envyro-ticker-list li {
+  display: inline-flex;
+  min-height: 2.35rem;
+  align-items: center;
+  gap: .42rem;
+  padding: .35rem .69rem;
+  border: 1px solid #d2dceb;
+  border-radius: .17rem;
+  background: rgb(255 255 255 / .84);
+  color: var(--ink);
+  font-size: .95rem;
+  font-weight: 770;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.envyro-ticker-list small {
+  padding-inline-start: .42rem;
+  border-inline-start: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envyro-ticker-list[aria-hidden='true'] {
+    display: none;
+  }
+}
