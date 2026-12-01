@@ -2,8 +2,8 @@
   <title id="splash-mark-title">Milos Arsik monogram with a blue gradient sweep</title>
   <style>
     @media (prefers-reduced-motion: no-preference) {
-      .sweep { animation: fill-mark 1.65s cubic-bezier(.30,.12,.49,1) .12s both; }
-      .settled { animation: finish-mark .22s ease-out 1.55s both; }
+      .sweep { animation: fill-mark 1.45s cubic-bezier(.30,.12,.49,1) .12s both; }
+      .settled { animation: finish-mark .18s ease-out 1.39s both; }
     }
 
     @keyframes fill-mark {

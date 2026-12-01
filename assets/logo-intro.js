@@ -3,14 +3,13 @@
 
   const intro = document.querySelector('[data-logo-intro]');
   const logo = intro?.querySelector('[data-logo-intro-image]');
-  const skip = intro?.querySelector('[data-logo-intro-skip]');
   const source = logo?.dataset.revealSrc;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const navigation = window.performance.getEntriesByType?.('navigation')[0];
   const visualViewport = window.visualViewport;
   const key = 'milos-arsik.logo-intro.v5';
 
-  if (!intro?.showModal || !source || !skip || reducedMotion.matches
+  if (!intro?.showModal || !source || reducedMotion.matches
       || window.location.hash || window.scrollY > 2 || navigation?.type === 'back_forward') return;
 
   if (document.hidden) {
@@ -24,7 +23,6 @@
     return;
   }
 
-  let revealTimer;
   let fadeTimer;
   let moveFocus = false;
   let particles;
@@ -54,7 +52,7 @@
     }
     if (intro.hasAttribute('data-exiting')) return;
     intro.setAttribute('data-exiting', '');
-    fadeTimer = window.setTimeout(close, 210);
+    fadeTimer = window.setTimeout(close, 190);
   }
 
   try {
@@ -64,7 +62,7 @@
     return;
   }
 
-  const hardStop = window.setTimeout(close, 4150);
+  const dismissTimer = window.setTimeout(dismiss, 2910);
 
   try {
     window.sessionStorage.setItem(key, 'seen');
@@ -83,14 +81,12 @@
     if (mark === logo) intro.setAttribute('data-static-mark', '');
     else logo.after(mark);
     particles?.reveal(mark);
-    revealTimer = window.setTimeout(dismiss, mark === logo ? 2180 : 3660);
   }
 
-  const assetTimer = window.setTimeout(() => present(logo), 900);
+  const assetTimer = window.setTimeout(() => present(logo), 720);
   intro.addEventListener('close', () => {
-    window.clearTimeout(hardStop);
+    window.clearTimeout(dismissTimer);
     window.clearTimeout(assetTimer);
-    window.clearTimeout(revealTimer);
     window.clearTimeout(fadeTimer);
     window.removeEventListener('pagehide', close);
     window.removeEventListener('resize', fitViewport);
@@ -104,7 +100,6 @@
     event.preventDefault();
     dismiss(true);
   });
-  skip.addEventListener('click', () => dismiss(true));
   window.addEventListener('pagehide', close);
   window.addEventListener('resize', fitViewport);
   visualViewport?.addEventListener('resize', fitViewport);
@@ -209,8 +204,8 @@
       lastPaint = now;
       const age = (now - opened) / 1000;
       const drawn = revealStart === undefined ? 0 : Math.max(0, (now - revealStart) / 1000);
-      const light = Math.sin(eased(drawn, .45, 1.7) * Math.PI);
-      const fade = 1 - eased(drawn, 2.45, 3.48);
+      const light = Math.sin(eased(drawn, .36, 1.5) * Math.PI);
+      const fade = 1 - eased(drawn, 2.05, 2.82);
       context.clearRect(0, 0, width, height);
 
       if (fade > 0) {
@@ -218,8 +213,8 @@
         context.drawImage(glows[2], centerX - ringSize, centerY - ringSize, ringSize * 2, ringSize * 2);
 
         for (const dot of dots) {
-          const gather = eased(age, dot.delay, .84 + dot.delay);
-          const dispersal = eased(drawn, 1.94 + dot.delay, 3.48 + dot.delay);
+          const gather = eased(age, dot.delay, .68 + dot.delay);
+          const dispersal = eased(drawn, 1.62 + dot.delay, 2.82 + dot.delay);
           const angle = dot.angle + dot.sweep * (1 - gather) + age * .35 + dispersal * .84;
           const radius = ringSize * dot.ring * (1 + (dot.source - 1) * (1 - gather) + dispersal * dot.escape);
           const x = Math.cos(angle) * radius;
